@@ -25,17 +25,18 @@ button{font:inherit;color:inherit}
 
 /* ---------- scroller ---------- */
 #deck{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
-.scr{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;overflow:hidden;padding:clamp(20px,3.2vw,56px) clamp(16px,5vw,96px) clamp(20px,2.6vw,44px);display:flex;flex-direction:column}
+.scr{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));container-type:inline-size;padding:46px 72px 37px;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:3}
-.lab{font-size:clamp(10px,.8vw,14px);letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:.5em 1.1em .4em;white-space:nowrap}
-.pg{display:flex;align-items:center;gap:10px;font-size:clamp(10px,.8vw,14px);letter-spacing:.1em}
-.pg img{height:clamp(30px,3vw,56px)}
-.h{font-weight:500;letter-spacing:-.03em;line-height:.98;font-size:clamp(30px,4.1vw,80px);max-width:16em;margin-top:clamp(16px,2vw,36px);position:relative;z-index:3}
-.src{font-size:clamp(10px,.72vw,13px);line-height:1.4;opacity:.8;margin-top:auto;padding-top:16px;max-width:110ch;position:relative;z-index:3}
-.cap{font-size:clamp(10px,.8vw,14px);letter-spacing:.12em;text-transform:uppercase}
+.lab{font-size:clamp(10px,.8cqw,14px);letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:.5em 1.1em .4em;white-space:nowrap}
+.pg{display:flex;align-items:center;gap:10px;font-size:clamp(10px,.8cqw,14px);letter-spacing:.1em}
+.pg img{height:clamp(30px,3cqw,56px)}
+.h{font-weight:500;letter-spacing:-.03em;line-height:.98;font-size:clamp(30px,4.1cqw,80px);max-width:16em;margin-top:clamp(16px,2cqw,36px);position:relative;z-index:3}
+.src{font-size:clamp(10px,.72cqw,13px);line-height:1.4;opacity:.8;margin-top:auto;padding-top:16px;max-width:110ch;position:relative;z-index:3}
+.cap{font-size:clamp(10px,.8cqw,14px);letter-spacing:.12em;text-transform:uppercase}
 
 /* ---------- rail ---------- */
-.rail{position:fixed;right:clamp(8px,1.4vw,24px);top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px}
+.rail{position:fixed;right:clamp(8px,1.4cqw,24px);top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px}
 .rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:#000}
 .rail a span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateX(6px);transition:.3s var(--ease);background:var(--cotton);padding:3px 8px;border-radius:99px}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
@@ -48,8 +49,8 @@ button{font:inherit;color:inherit}
 /* ---------- 0 letter ---------- */
 #letter{background:var(--cotton)}
 .letter{flex:1;display:grid;grid-template-columns:minmax(0,1fr);position:relative}
-.letter .words{position:relative;z-index:3;margin-top:clamp(28px,5vw,90px);display:grid;gap:clamp(16px,2vw,32px);align-content:start;max-width:min(100%,520px)}
-.logo{position:relative;width:clamp(220px,25vw,440px);aspect-ratio:1000/887}
+.letter .words{position:relative;z-index:3;margin-top:clamp(28px,5cqw,90px);display:grid;gap:clamp(16px,2cqw,32px);align-content:start;max-width:min(100%,520px)}
+.logo{position:relative;width:clamp(220px,25cqw,440px);aspect-ratio:1000/887}
 .logo img{position:absolute;inset:0;width:100%;height:100%}
 .logo .l1{clip-path:inset(0 100% 50% 0)}
 .logo .l2{clip-path:inset(50% 100% 0 0)}
@@ -57,34 +58,34 @@ button{font:inherit;color:inherit}
 .in .logo .l2{animation:wipe2 1.3s 1.3s var(--ease) forwards}
 @keyframes wipe1{to{clip-path:inset(0 0 50% 0)}}
 @keyframes wipe2{to{clip-path:inset(50% 0 0 0)}}
-.line{font-style:italic;color:var(--pink);font-size:clamp(22px,2.4vw,44px);line-height:1.1;max-width:14em}
-.meta{font-size:clamp(10px,.9vw,15px);letter-spacing:.12em;text-transform:uppercase;line-height:1.6}
+.line{font-style:italic;color:var(--pink);font-size:clamp(22px,2.4cqw,44px);line-height:1.1;max-width:14em}
+.meta{font-size:clamp(10px,.9cqw,15px);letter-spacing:.12em;text-transform:uppercase;line-height:1.6}
 .fade{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .in .fade{opacity:1;transform:none}
 .in .d1{transition-delay:2.4s}.in .d2{transition-delay:2.8s}.in .d3{transition-delay:3.6s}
-.scene{position:absolute;right:-2vw;bottom:-2vw;width:min(62vw,1100px);z-index:1;opacity:0;transform:translateY(80px);transition:opacity 1.4s 2.2s var(--ease),transform 1.6s 2.2s var(--ease)}
+.scene{position:absolute;right:-2cqw;bottom:-2cqw;width:min(62cqw,1100px);z-index:1;opacity:0;transform:translateY(80px);transition:opacity 1.4s 2.2s var(--ease),transform 1.6s 2.2s var(--ease)}
 .in .scene{opacity:1;transform:none}
 .scene img{width:100%;display:block;transform:translate(var(--px,0),var(--py,0));transition:transform .6s var(--ease)}
-.hint{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px;font-size:clamp(10px,.8vw,14px);letter-spacing:.12em;text-transform:uppercase;z-index:3}
+.hint{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px;font-size:clamp(10px,.8cqw,14px);letter-spacing:.12em;text-transform:uppercase;z-index:3}
 .hint b{display:inline-block;animation:bob 1.6s ease-in-out infinite;font-weight:400}
 @keyframes bob{50%{transform:translateY(5px)}}
 
 /* ---------- 1 competition ---------- */
 #comp{background:var(--ice)}
-.comp{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);margin-top:clamp(20px,2.6vw,44px);align-items:start}
+.comp{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4cqw,80px);margin-top:clamp(20px,2.6cqw,44px);align-items:start}
 .mapwrap{position:relative;padding:28px 0 34px 40px}
 .map{position:relative;aspect-ratio:1.4;border-left:2px solid #000;border-bottom:2px solid #000}
 .map .mid{position:absolute;opacity:.3}
 .map .mx{left:50%;top:0;bottom:0;border-left:1.5px dashed #000}
 .map .my{top:50%;left:0;right:0;border-top:1.5px dashed #000}
-.q{position:absolute;font-size:clamp(9px,.72vw,12px);letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.q{position:absolute;font-size:clamp(9px,.72cqw,12px);letter-spacing:.1em;text-transform:uppercase;opacity:.5}
 .q.hi{color:var(--pink);opacity:1}
-.ax{position:absolute;font-size:clamp(9px,.75vw,13px);letter-spacing:.1em;text-transform:uppercase}
+.ax{position:absolute;font-size:clamp(9px,.75cqw,13px);letter-spacing:.1em;text-transform:uppercase}
 .dot{position:absolute;transform:translate(-50%,50%);border:0;padding:0;background:none;cursor:pointer;z-index:2}
-.dot i{display:block;width:clamp(14px,1.3vw,24px);aspect-ratio:1;border-radius:50%;background:var(--teal);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.dot.dd i{width:clamp(24px,2.2vw,40px);background:var(--pink);box-shadow:0 0 0 8px rgba(254,0,130,.16)}
+.dot i{display:block;width:clamp(14px,1.3cqw,24px);aspect-ratio:1;border-radius:50%;background:var(--teal);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.dot.dd i{width:clamp(24px,2.2cqw,40px);background:var(--pink);box-shadow:0 0 0 8px rgba(254,0,130,.16)}
 .dot.range i{background:#fff;border:3px solid var(--teal)}
-.dot span{position:absolute;white-space:nowrap;font-size:clamp(11px,.95vw,16px);line-height:1.15;top:50%;transform:translateY(-50%)}
+.dot span{position:absolute;white-space:nowrap;font-size:clamp(11px,.95cqw,16px);line-height:1.15;top:50%;transform:translateY(-50%)}
 .dot span small{display:block;font-size:.78em;opacity:.7}
 .dot.r span{left:calc(100% + 8px)}
 .dot.l span{right:calc(100% + 8px);text-align:right}
@@ -100,54 +101,54 @@ button{font:inherit;color:inherit}
 .in .dot{opacity:1;margin-top:0}
 .tag{display:inline-block;font-style:italic;font-size:.75em;border:1px solid currentColor;border-radius:99px;padding:.1em .6em 0;margin-top:3px;font-weight:400}
 
-.panel{display:grid;gap:clamp(14px,1.6vw,26px)}
-.card{background:#fff;border-radius:14px;padding:clamp(14px,1.3vw,22px);display:grid;gap:10px;align-content:start;transition:background .3s}
-.card .nm{font-weight:500;font-size:clamp(18px,1.6vw,28px);letter-spacing:-.02em}
-.card .row{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:clamp(11px,.9vw,15px)}
+.panel{display:grid;gap:clamp(14px,1.6cqw,26px)}
+.card{background:#fff;border-radius:14px;padding:clamp(14px,1.3cqw,22px);display:grid;gap:10px;align-content:start;transition:background .3s}
+.card .nm{font-weight:500;font-size:clamp(18px,1.6cqw,28px);letter-spacing:-.02em}
+.card .row{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:clamp(11px,.9cqw,15px)}
 .meter{height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
 .meter b{display:block;height:100%;background:#000;border-radius:99px;width:0;transition:width .6s var(--ease)}
 .card.dd .meter b{background:var(--pink)}
-.card .note{font-size:clamp(11px,.88vw,15px);line-height:1.35;opacity:.85}
+.card .note{font-size:clamp(11px,.88cqw,15px);line-height:1.35;opacity:.85}
 .prices{display:grid;border-top:1.5px solid #000}
-.prices button{display:grid;grid-template-columns:1fr auto;gap:12px;padding:clamp(5px,.45vw,8px) 6px;border:0;border-bottom:1px solid rgba(0,0,0,.12);background:none;text-align:left;cursor:pointer;font-size:clamp(12px,1vw,17px);transition:background .2s}
+.prices button{display:grid;grid-template-columns:1fr auto;gap:12px;padding:clamp(5px,.45cqw,8px) 6px;border:0;border-bottom:1px solid rgba(0,0,0,.12);background:none;text-align:left;cursor:pointer;font-size:clamp(12px,1cqw,17px);transition:background .2s}
 .prices button:hover,.prices button.sel{background:rgba(255,255,255,.7)}
 .prices button.dd{color:var(--pink);font-weight:500}
-.win{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;border-top:1.5px solid #000;padding-top:12px;font-size:clamp(11px,.88vw,15px);line-height:1.3}
+.win{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;border-top:1.5px solid #000;padding-top:12px;font-size:clamp(11px,.88cqw,15px);line-height:1.3}
 .win .p{border:1.5px solid #000;border-radius:99px;padding:.45em 1em .35em;white-space:nowrap;font-size:.95em}
 
 /* ---------- 2 sizing ---------- */
 #size{background:var(--cream)}
-.size{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);margin-top:clamp(20px,2.6vw,44px);align-items:start}
-.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:clamp(12px,1.4vw,22px)}
-.presets button{border:1.5px solid #000;background:transparent;border-radius:99px;padding:.5em 1.2em .4em;cursor:pointer;font-size:clamp(12px,.95vw,16px);transition:.2s}
+.size{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4cqw,80px);margin-top:clamp(20px,2.6cqw,44px);align-items:start}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:clamp(12px,1.4cqw,22px)}
+.presets button{border:1.5px solid #000;background:transparent;border-radius:99px;padding:.5em 1.2em .4em;cursor:pointer;font-size:clamp(12px,.95cqw,16px);transition:.2s}
 .presets button.on{background:#000;color:var(--cream)}
-.eq{display:grid;gap:clamp(10px,1.1vw,18px)}
-.eq .r{display:grid;grid-template-columns:1.4em 1fr auto;align-items:center;gap:12px;font-size:clamp(13px,1.05vw,18px);border-bottom:1px solid rgba(0,0,0,.15);padding-bottom:clamp(8px,.9vw,14px)}
+.eq{display:grid;gap:clamp(10px,1.1cqw,18px)}
+.eq .r{display:grid;grid-template-columns:1.4em 1fr auto;align-items:center;gap:12px;font-size:clamp(13px,1.05cqw,18px);border-bottom:1px solid rgba(0,0,0,.15);padding-bottom:clamp(8px,.9cqw,14px)}
 .eq .op{font-size:1.2em;opacity:.5}
-.eq .v{font-weight:500;font-size:clamp(18px,1.6vw,28px);letter-spacing:-.02em;min-width:4.2em;text-align:right}
+.eq .v{font-weight:500;font-size:clamp(18px,1.6cqw,28px);letter-spacing:-.02em;min-width:4.2em;text-align:right}
 .eq .r small{display:block;font-size:.78em;opacity:.7;margin-top:2px}
 .eq input[type=range]{grid-column:2/4;width:100%;accent-color:var(--pink);height:24px;margin:0}
 .eq .fixed .v{opacity:.55}
-.out{display:grid;gap:clamp(14px,1.6vw,26px)}
-.big b{display:block;font-weight:500;letter-spacing:-.04em;line-height:.9;font-size:clamp(48px,6vw,112px)}
-.big span{display:block;margin-top:8px;font-size:clamp(12px,1vw,17px)}
-.dots{display:grid;grid-template-columns:repeat(26,1fr);gap:clamp(3px,.32vw,6px);max-width:560px}
+.out{display:grid;gap:clamp(14px,1.6cqw,26px)}
+.big b{display:block;font-weight:500;letter-spacing:-.04em;line-height:.9;font-size:clamp(48px,6cqw,112px)}
+.big span{display:block;margin-top:8px;font-size:clamp(12px,1cqw,17px)}
+.dots{display:grid;grid-template-columns:repeat(26,1fr);gap:clamp(3px,.32cqw,6px);max-width:560px}
 .dots i{aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.14);transition:background .35s var(--ease),transform .35s var(--ease)}
 .dots i.on{background:var(--pink);transform:scale(1.15)}
-.dotcap{font-size:clamp(11px,.9vw,15px);line-height:1.35}
-.share{display:grid;gap:6px;font-size:clamp(11px,.9vw,15px)}
-.share .track{position:relative;height:clamp(26px,2.2vw,38px);background:#fff;border-radius:8px;overflow:hidden}
+.dotcap{font-size:clamp(11px,.9cqw,15px);line-height:1.35}
+.share{display:grid;gap:6px;font-size:clamp(11px,.9cqw,15px)}
+.share .track{position:relative;height:clamp(26px,2.2cqw,38px);background:#fff;border-radius:8px;overflow:hidden}
 .share .track b{position:absolute;left:0;top:0;bottom:0;background:var(--pink);min-width:3px;transition:width .5s var(--ease)}
 .share .track span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.9em;opacity:.7}
 
 
 /* ---------- shared bits ---------- */
-.two{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);margin-top:clamp(20px,2.6vw,44px);align-items:start}
+.two{flex:1;align-content:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4cqw,80px);margin-top:clamp(20px,2.6cqw,44px);align-items:start}
 .stat b{display:block;font-weight:500;letter-spacing:-.04em;line-height:.9}
-.stat span{display:block;margin-top:8px;font-size:clamp(12px,1vw,17px);line-height:1.35}
-.stat em{display:block;font-style:normal;font-size:clamp(10px,.75vw,13px);opacity:.75;margin-top:4px}
+.stat span{display:block;margin-top:8px;font-size:clamp(12px,1cqw,17px);line-height:1.35}
+.stat em{display:block;font-style:normal;font-size:clamp(10px,.75cqw,13px);opacity:.75;margin-top:4px}
 .est{display:inline-block;font-style:italic;font-size:.8em;border:1px solid currentColor;border-radius:99px;padding:.05em .6em 0;vertical-align:middle;white-space:nowrap}
-.btn{border:1.5px solid currentColor;background:transparent;border-radius:99px;padding:.5em 1.2em .4em;cursor:pointer;font-size:clamp(12px,.95vw,16px);transition:.2s}
+.btn{border:1.5px solid currentColor;background:transparent;border-radius:99px;padding:.5em 1.2em .4em;cursor:pointer;font-size:clamp(12px,.95cqw,16px);transition:.2s}
 .btn.on{background:#000;color:var(--cotton);border-color:#000}
 .btn:hover{background:rgba(0,0,0,.08)}
 .rise{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -157,21 +158,21 @@ button{font:inherit;color:inherit}
 
 /* ---------- market ---------- */
 #market{background:var(--orange)}
-.mk{flex:1;align-content:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,100px);margin-top:clamp(20px,2.6vw,44px);align-items:start;position:relative;z-index:2}
-.mk .big b{font-size:clamp(48px,5.6vw,108px)}
+.mk{flex:1;align-content:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5cqw,100px);margin-top:clamp(20px,2.6cqw,44px);align-items:start;position:relative;z-index:2}
+.mk .big b{font-size:clamp(48px,5.6cqw,108px)}
 .spark{width:100%;margin-top:14px;overflow:visible;display:block}
 .spark path{fill:none;stroke:#000;stroke-width:3;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.6s 1s var(--ease)}
 .in .spark path{stroke-dashoffset:0}
-.shelf{background:var(--cream);border-radius:14px;padding:clamp(12px,1.2vw,20px);display:grid;gap:10px}
+.shelf{background:var(--cream);border-radius:14px;padding:clamp(12px,1.2cqw,20px);display:grid;gap:10px}
 .shelf .row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-bottom:4px solid #000;padding-bottom:6px;align-items:end}
 .shelf .row i{display:block;border-radius:4px;background:#000;opacity:.85;height:var(--h,44px)}
 .shelf .row .gap{background:none;opacity:1;border:2px dashed var(--pink);height:52px;display:grid;place-items:center}
-.shelf .row .gap b{font-size:clamp(8px,.62vw,11px);color:var(--pink);text-align:center;line-height:1.1;font-weight:500}
-.shelf .lbl{font-size:clamp(10px,.75vw,13px);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-.bars{display:grid;gap:clamp(10px,1vw,16px)}
-.bars .b{display:grid;grid-template-columns:minmax(9em,auto) 1fr;gap:12px;align-items:center;font-size:clamp(11px,.9vw,15px)}
-.bars .tr{position:relative;height:clamp(26px,2.4vw,40px)}
-.bars .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:6px;width:0;transition:width 1s var(--ease);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:500;font-size:clamp(11px,.9vw,15px);white-space:nowrap;overflow:visible}
+.shelf .row .gap b{font-size:clamp(8px,.62cqw,11px);color:var(--pink);text-align:center;line-height:1.1;font-weight:500}
+.shelf .lbl{font-size:clamp(10px,.75cqw,13px);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.bars{display:grid;gap:clamp(10px,1cqw,16px)}
+.bars .b{display:grid;grid-template-columns:minmax(9em,auto) 1fr;gap:12px;align-items:center;font-size:clamp(11px,.9cqw,15px)}
+.bars .tr{position:relative;height:clamp(26px,2.4cqw,40px)}
+.bars .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:6px;width:0;transition:width 1s var(--ease);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:500;font-size:clamp(11px,.9cqw,15px);white-space:nowrap;overflow:visible}
 .bars .tr b span{position:absolute;left:calc(100% + 8px)}
 .bars .tr b.inside span{position:static}
 .bars .tr b.cut{border-right:3px dashed #000;border-radius:6px 0 0 6px}
@@ -180,13 +181,13 @@ button{font:inherit;color:inherit}
 /* ---------- mum ---------- */
 #mum{background:var(--burgundy);color:var(--cream)}
 #mum .lab{color:var(--cream)}
-.persona{display:grid;gap:clamp(10px,1.2vw,20px);max-width:520px}
-.persona .nm{font-weight:500;font-size:clamp(20px,1.8vw,32px)}
-.persona p{font-size:clamp(13px,1.05vw,18px);line-height:1.4}
-.persona .quote{font-size:clamp(20px,2vw,36px);line-height:1.15}
-.persona .nm{font-size:clamp(20px,1.8vw,32px)}
-.quote{font-style:italic;font-size:clamp(20px,2vw,36px);line-height:1.15;color:var(--yellow)}
-.rule{border:1.5px solid var(--yellow);border-radius:14px;padding:clamp(12px,1.2vw,20px);display:grid;gap:8px}
+.persona{display:grid;gap:clamp(10px,1.2cqw,20px);max-width:520px}
+.persona .nm{font-weight:500;font-size:clamp(20px,1.8cqw,32px)}
+.persona p{font-size:clamp(13px,1.05cqw,18px);line-height:1.4}
+.persona .quote{font-size:clamp(20px,2cqw,36px);line-height:1.15}
+.persona .nm{font-size:clamp(20px,1.8cqw,32px)}
+.quote{font-style:italic;font-size:clamp(20px,2cqw,36px);line-height:1.15;color:var(--yellow)}
+.rule{border:1.5px solid var(--yellow);border-radius:14px;padding:clamp(12px,1.2cqw,20px);display:grid;gap:8px}
 .rule .cap{color:var(--yellow)}
 .chart svg{width:100%;max-width:640px;overflow:visible;display:block}
 .chart .ln{fill:none;stroke:var(--cream);stroke-width:4;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s .4s var(--ease)}
@@ -195,43 +196,44 @@ button{font:inherit;color:inherit}
 .in .chart .pt{opacity:1;transition-delay:2.4s}
 .chart .rl{opacity:0;transform:translateY(-20px);transition:opacity .6s 2.6s,transform .6s 2.6s var(--ease)}
 .in .chart .rl{opacity:1;transform:none}
-.caveat{opacity:0;transition:opacity .8s 3.2s;border-left:3px solid var(--yellow);padding:4px 0 4px 12px;font-size:clamp(12px,.95vw,16px);line-height:1.4;max-width:560px;margin-top:12px}
+.caveat{opacity:0;transition:opacity .8s 3.2s;border-left:3px solid var(--yellow);padding:4px 0 4px 12px;font-size:clamp(12px,.95cqw,16px);line-height:1.4;max-width:560px;margin-top:12px}
 .in .caveat{opacity:1}
-.stats3{display:flex;gap:clamp(16px,3vw,48px);margin-top:16px;flex-wrap:wrap}
-.stats3 .stat b{font-size:clamp(28px,3vw,56px);color:var(--yellow)}
+.stats3{display:flex;gap:clamp(16px,3cqw,48px);margin-top:16px;flex-wrap:wrap}
+.stats3 .stat b{font-size:clamp(28px,3cqw,56px);color:var(--yellow)}
 
 /* ---------- promise ---------- */
 #promise{background:var(--yellow)}
 #promise .h{color:var(--burgundy)}
-.flips{display:grid;gap:clamp(8px,.8vw,12px)}
-.flip{display:block;width:100%;perspective:900px;border:0;background:none;padding:0;cursor:pointer;text-align:left;height:clamp(48px,4.2vw,70px)}
+.flips{display:grid;gap:clamp(8px,.8cqw,12px)}
+.flip{display:block;width:100%;perspective:900px;border:0;background:none;padding:0;cursor:pointer;text-align:left;height:clamp(48px,4.2cqw,70px)}
 .flip .in3{display:block;position:relative;width:100%;height:100%;transition:transform .7s var(--ease);transform-style:preserve-3d}
 .flip.open .in3{transform:rotateX(180deg)}
-.flip .f,.flip .bk{position:absolute;inset:0;border-radius:99px;display:flex;align-items:center;gap:12px;padding:0 1.4em;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(13px,1.1vw,19px)}
+.flip .f,.flip .bk{position:absolute;inset:0;border-radius:99px;display:flex;align-items:center;gap:12px;padding:0 1.4em;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:clamp(13px,1.1cqw,19px)}
 .flip .f{background:var(--cotton)}
 .flip .f small{margin-left:auto;font-size:.75em;opacity:.55;letter-spacing:.1em;text-transform:uppercase}
 .flip .bk{background:var(--burgundy);color:var(--cream);transform:rotateX(180deg)}
 .flip.first .bk{background:var(--pink);color:#fff}
-.flip .bk i{font-style:normal;opacity:.7;font-size:.8em}
+.flip .bk i{font-style:normal;opacity:.7;font-size:.8em;white-space:nowrap}
+.stat .est{display:inline-block;width:auto}
 .labels{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-.lbx{border-radius:14px;padding:clamp(12px,1.2vw,20px);display:grid;gap:8px;align-content:start;min-height:clamp(200px,18vw,300px)}
+.lbx{border-radius:14px;padding:clamp(12px,1.2cqw,20px);display:grid;gap:8px;align-content:start;min-height:clamp(200px,18cqw,300px)}
 .lbx.ours{background:var(--cotton)}
 .lbx.theirs{background:#000;color:var(--yellow)}
-.lbx .ing{font-size:clamp(12px,1vw,17px);line-height:1.45}
+.lbx .ing{font-size:clamp(12px,1cqw,17px);line-height:1.45}
 .lbx .ing span{opacity:0;transition:opacity .35s}
 .lbx .ing span.on{opacity:1}
-.lbx .count{font-weight:500;font-size:clamp(28px,2.6vw,48px);letter-spacing:-.03em;line-height:1}
-.why{font-size:clamp(12px,1vw,17px);line-height:1.4;margin-top:14px}
+.lbx .count{font-weight:500;font-size:clamp(28px,2.6cqw,48px);letter-spacing:-.03em;line-height:1}
+.why{font-size:clamp(12px,1cqw,17px);line-height:1.4;margin-top:14px}
 
 /* ---------- brand ---------- */
 #brand{background:var(--cotton)}
-.br{flex:1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,50px);margin-top:clamp(18px,2.2vw,36px);align-items:stretch}
-.col{border-top:2px solid #000;padding-top:12px;display:flex;flex-direction:column;gap:clamp(10px,1vw,16px)}
-.col .k{font-size:clamp(9px,.7vw,12px);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
-.col .v{font-size:clamp(12px,1vw,17px);line-height:1.35}
+.br{flex:1;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,2.6cqw,50px);margin-top:clamp(18px,2.2cqw,36px);align-items:stretch}
+.col{border-top:2px solid #000;padding-top:12px;display:flex;flex-direction:column;gap:clamp(10px,1cqw,16px)}
+.col .k{font-size:clamp(9px,.7cqw,12px);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.col .v{font-size:clamp(12px,1cqw,17px);line-height:1.35}
 .prism{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.prism .ax{position:static;font-size:clamp(9px,.68vw,11px);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-.face{border-radius:12px;padding:clamp(10px,.9vw,16px);font-size:clamp(11px,.88vw,15px);line-height:1.3;opacity:0;transform:scale(.92);transition:opacity .5s var(--ease),transform .5s var(--ease),box-shadow .2s}
+.prism .ax{position:static;font-size:clamp(9px,.68cqw,11px);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.face{border-radius:12px;padding:clamp(10px,.9cqw,16px);font-size:clamp(11px,.88cqw,15px);line-height:1.3;opacity:0;transform:scale(.92);transition:opacity .5s var(--ease),transform .5s var(--ease),box-shadow .2s}
 .face b{display:block;font-weight:500;margin-bottom:3px}
 .in .face{opacity:1;transform:none}
 .face:hover{box-shadow:0 0 0 2px #000}
@@ -241,22 +243,22 @@ button{font:inherit;color:inherit}
 .viewer img.off{opacity:0;transform:scale(.96)}
 .viewer.pink{background:var(--pink)}
 .toggle{display:flex;gap:6px;flex-wrap:wrap}
-.sup{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:clamp(30px,2.8vw,50px)}
+.sup{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:clamp(30px,2.8cqw,50px)}
 .sup span{position:relative}
 .sup span i{position:absolute;inset:0;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-5px)}}
-.pal{display:grid;grid-template-columns:repeat(6,1fr);height:clamp(12px,1.1vw,18px);border-radius:6px;overflow:hidden}
+.pal{display:grid;grid-template-columns:repeat(6,1fr);height:clamp(12px,1.1cqw,18px);border-radius:6px;overflow:hidden}
 
 /* ---------- product ---------- */
 #product{background:var(--cream)}
 .sku{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sku > div{border-radius:14px;padding:clamp(12px,1.1vw,18px);display:grid;gap:5px;align-content:start}
-.sku .k{font-size:clamp(9px,.7vw,12px);letter-spacing:.12em;text-transform:uppercase}
-.sku .n{font-weight:500;font-size:clamp(17px,1.5vw,26px);letter-spacing:-.02em;line-height:1.05}
-.sku .d{font-size:clamp(11px,.9vw,15px);line-height:1.35}
+.sku > div{border-radius:14px;padding:clamp(12px,1.1cqw,18px);display:grid;gap:5px;align-content:start}
+.sku .k{font-size:clamp(9px,.7cqw,12px);letter-spacing:.12em;text-transform:uppercase}
+.sku .n{font-weight:500;font-size:clamp(17px,1.5cqw,26px);letter-spacing:-.02em;line-height:1.05}
+.sku .d{font-size:clamp(11px,.9cqw,15px);line-height:1.35}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
-.pill{display:inline-block;border-radius:99px;padding:.55em 1.2em .45em;font-size:clamp(12px,1vw,17px);line-height:1.1}
-.packs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,24px)}
+.pill{display:inline-block;border-radius:99px;padding:.55em 1.2em .45em;font-size:clamp(12px,1cqw,17px);line-height:1.1}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4cqw,24px)}
 .pack{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;perspective:1200px;aspect-ratio:760/900}
 .pack .in3{display:block;position:relative;width:100%;height:100%;transition:transform .9s var(--ease);transform-style:preserve-3d}
 .pack.open .in3{transform:rotateY(180deg)}
@@ -266,82 +268,82 @@ button{font:inherit;color:inherit}
 .pack.open:hover .in3{transform:rotateY(172deg)}
 .lunch{position:relative;border-radius:14px;overflow:hidden}
 .lunch img{display:block;width:100%}
-.stamp{position:absolute;left:14px;bottom:14px;background:var(--pink);color:#fff;font-weight:500;border-radius:99px;padding:.55em 1.2em .45em;font-size:clamp(12px,1vw,17px);opacity:0;transform:scale(2.2) rotate(-12deg);transition:opacity .3s 1.2s,transform .5s 1.2s cubic-bezier(.3,1.6,.5,1)}
+.stamp{position:absolute;left:14px;bottom:14px;background:var(--pink);color:#fff;font-weight:500;border-radius:99px;padding:.55em 1.2em .45em;font-size:clamp(12px,1cqw,17px);opacity:0;transform:scale(2.2) rotate(-12deg);transition:opacity .3s 1.2s,transform .5s 1.2s cubic-bezier(.3,1.6,.5,1)}
 .in .stamp{opacity:1;transform:rotate(-4deg)}
 
 /* ---------- launch ---------- */
 #launch{background:var(--aqua)}
 #launch .h,#launch .lab{color:var(--burgundy)}
-.tl{position:relative;margin-top:clamp(20px,2.4vw,40px);padding-top:72px}
+.tl{position:relative;margin-top:clamp(20px,2.4cqw,40px);padding-top:72px}
 .tl .track{position:relative;height:6px;background:var(--burgundy);border-radius:99px}
 .tl .ram{position:absolute;top:-10px;height:26px;background:rgba(164,7,91,.2);border-radius:6px}
-.tl .ram span{position:absolute;bottom:calc(100% + 4px);left:0;font-size:clamp(9px,.7vw,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);white-space:nowrap}
+.tl .ram span{position:absolute;bottom:calc(100% + 4px);left:0;font-size:clamp(9px,.7cqw,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);white-space:nowrap}
 .tl .stop{position:absolute;top:-9px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--aqua);border:3px solid var(--burgundy);cursor:pointer;padding:0;transition:.25s}
 .tl .stop.on{background:var(--burgundy);transform:scale(1.25)}
 .tl .stop.gate{border-color:#000}
 .tl .stop.gate.on{background:#000}
-.tl .stop small{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(10px,.8vw,13px);color:var(--burgundy)}
-.tl .months{display:flex;justify-content:space-between;margin-top:42px;font-size:clamp(9px,.7vw,12px);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.tl .stop small{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(10px,.8cqw,13px);color:var(--burgundy)}
+.tl .months{display:flex;justify-content:space-between;margin-top:42px;font-size:clamp(9px,.7cqw,12px);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
 .tl input{position:absolute;left:0;right:0;top:62px;width:100%;margin:0;opacity:0;height:30px;cursor:grab}
 .moon{position:absolute;top:0;width:36px;height:36px;margin-left:-18px;transition:left .15s linear;pointer-events:none}
-.par{margin-top:14px;border:1.5px dashed var(--burgundy);border-radius:99px;padding:.5em 1.2em;font-size:clamp(11px,.85vw,14px);color:var(--burgundy);margin-left:var(--pl,22%)}
-.act{margin-top:clamp(16px,1.8vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,40px);align-items:start}
-.acard{background:var(--cotton);border-radius:16px;padding:clamp(14px,1.4vw,24px);display:grid;gap:8px;animation:pop .45s var(--ease)}
+.par{margin-top:14px;border:1.5px dashed var(--burgundy);border-radius:99px;padding:.5em 1.2em;font-size:clamp(11px,.85cqw,14px);color:var(--burgundy);margin-left:var(--pl,22%)}
+.act{margin-top:clamp(16px,1.8cqw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.4cqw,40px);align-items:start}
+.acard{background:var(--cotton);border-radius:16px;padding:clamp(14px,1.4cqw,24px);display:grid;gap:8px;animation:pop .45s var(--ease)}
 .acard.dark{background:#000;color:var(--aqua)}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}}
-.acard .t{font-weight:500;font-size:clamp(20px,1.9vw,34px);letter-spacing:-.02em;line-height:1.05}
-.acard .g{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;font-size:clamp(12px,.95vw,16px);line-height:1.35}
+.acard .t{font-weight:500;font-size:clamp(20px,1.9cqw,34px);letter-spacing:-.02em;line-height:1.05}
+.acard .g{display:grid;grid-template-columns:4.5em 1fr;gap:6px 12px;font-size:clamp(12px,.95cqw,16px);line-height:1.35}
 .acard .g b{font-weight:500}
-.tag{display:inline-block;border-radius:99px;padding:.35em .9em .25em;font-size:clamp(10px,.8vw,13px);justify-self:start}
-.aside{font-size:clamp(12px,1vw,17px);line-height:1.45;color:var(--burgundy)}
+.tag{display:inline-block;border-radius:99px;padding:.35em .9em .25em;font-size:clamp(10px,.8cqw,13px);justify-self:start}
+.aside{font-size:clamp(12px,1cqw,17px);line-height:1.45;color:var(--burgundy)}
 .aside b{font-weight:500}
 
 /* ---------- measure ---------- */
 #measure{background:var(--green)}
-.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.tg > div{background:var(--cotton);border-radius:14px;padding:clamp(12px,1.1vw,18px);display:grid;gap:10px;align-content:start}
-.tg .stat b{font-size:clamp(28px,2.8vw,50px)}
-.tg .stat span{font-size:clamp(11px,.85vw,14px)}
-.gatebox{background:#000;color:var(--green);border-radius:16px;padding:clamp(14px,1.4vw,24px);display:grid;gap:14px}
-.sl{display:grid;gap:6px;font-size:clamp(12px,.95vw,16px)}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.tg > div{background:var(--cotton);border-radius:14px;padding:clamp(12px,1.1cqw,18px);display:grid;gap:10px;align-content:start}
+.tg .stat b{font-size:clamp(28px,2.8cqw,50px)}
+.tg .stat span{font-size:clamp(11px,.85cqw,14px)}
+.gatebox{background:#000;color:var(--green);border-radius:16px;padding:clamp(14px,1.4cqw,24px);display:grid;gap:14px}
+.sl{display:grid;gap:6px;font-size:clamp(12px,.95cqw,16px)}
 .sl .top2{display:flex;justify-content:space-between;gap:10px}
 .sl input{width:100%;accent-color:var(--green)}
 .sl .ok{font-weight:500}
-.verdict{border-radius:12px;padding:12px 14px;font-size:clamp(13px,1.05vw,18px);line-height:1.35;transition:background .3s,color .3s}
+.verdict{border-radius:12px;padding:12px 14px;font-size:clamp(13px,1.05cqw,18px);line-height:1.35;transition:background .3s,color .3s}
 .verdict.pass{background:var(--green);color:#000}
 .verdict.fail{background:#222;color:var(--cotton)}
-.econ{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:clamp(14px,1.6vw,26px)}
+.econ{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:clamp(14px,1.6cqw,26px)}
 
 /* ---------- roadmap ---------- */
 #roadmap{background:var(--pink);color:var(--cotton)}
 #roadmap .h{color:var(--yellow)}
-.road{position:relative;margin-top:clamp(28px,3.4vw,60px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,28px);z-index:2;max-width:1100px}
+.road{position:relative;margin-top:clamp(28px,3.4cqw,60px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6cqw,28px);z-index:2;max-width:1100px}
 .road > div{border-top:4px solid rgba(251,252,93,.3);padding-top:14px;display:grid;gap:6px;align-content:start;transition:border-color .5s,opacity .5s;opacity:.35}
 .road > div.lit{border-color:var(--yellow);opacity:1}
-.road .k{font-size:clamp(9px,.72vw,12px);letter-spacing:.12em;text-transform:uppercase}
-.road .n{font-weight:500;font-size:clamp(17px,1.6vw,28px);line-height:1.05}
-.road .d{font-size:clamp(11px,.9vw,15px);line-height:1.35}
-.depends{margin-top:clamp(18px,2vw,32px);max-width:700px;font-size:clamp(13px,1.1vw,19px);line-height:1.4;position:relative;z-index:2}
+.road .k{font-size:clamp(9px,.72cqw,12px);letter-spacing:.12em;text-transform:uppercase}
+.road .n{font-weight:500;font-size:clamp(17px,1.6cqw,28px);line-height:1.05}
+.road .d{font-size:clamp(11px,.9cqw,15px);line-height:1.35}
+.depends{margin-top:clamp(18px,2cqw,32px);max-width:700px;font-size:clamp(13px,1.1cqw,19px);line-height:1.4;position:relative;z-index:2}
 
 /* ---------- evidence ---------- */
 #evidence{background:var(--cotton)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(14px,1.6vw,26px) 0 10px}
-.etab{display:grid;grid-template-columns:2.2fr 1.8fr 2.6fr .9fr;font-size:clamp(11px,.9vw,15px);line-height:1.3}
-.etab > *{padding:clamp(6px,.6vw,10px) 8px clamp(6px,.6vw,10px) 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(14px,1.6cqw,26px) 0 10px}
+.etab{display:grid;grid-template-columns:2.2fr 1.8fr 2.6fr .9fr;font-size:clamp(11px,.9cqw,15px);line-height:1.3}
+.etab > *{padding:clamp(6px,.6cqw,10px) 8px clamp(6px,.6cqw,10px) 0;border-bottom:1px solid rgba(0,0,0,.12)}
 .etab .hd{font-weight:500;border-bottom:2px solid #000}
 .etab .hide{display:none}
 .g-Fact{color:var(--teal);font-weight:500}.g-Proxy{color:var(--orange);font-weight:500}.g-Estimate{color:var(--pink);font-weight:500}.g-Assessment{color:var(--burgundy);font-weight:500}
-.legend{font-size:clamp(10px,.8vw,13px);line-height:1.5;opacity:.85;margin-top:12px;max-width:110ch}
+.legend{font-size:clamp(10px,.8cqw,13px);line-height:1.5;opacity:.85;margin-top:12px;max-width:110ch}
 
 /* ---------- close ---------- */
 #close{background:var(--cotton);align-items:flex-start}
-.signoff{margin-top:clamp(30px,6vw,110px);display:grid;gap:clamp(14px,1.6vw,26px);position:relative;z-index:2}
-.signoff .love{font-style:italic;color:var(--pink);font-size:clamp(40px,5vw,96px);line-height:1;clip-path:inset(0 100% 0 0)}
+.signoff{margin-top:clamp(30px,6cqw,110px);display:grid;gap:clamp(14px,1.6cqw,26px);position:relative;z-index:2}
+.signoff .love{font-style:italic;color:var(--pink);font-size:clamp(40px,5cqw,96px);line-height:1;clip-path:inset(0 100% 0 0)}
 .in .signoff .love{animation:wipe 1.6s .3s var(--ease) forwards}
 @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
-.signoff .meta{font-size:clamp(11px,.9vw,15px)}
+.signoff .meta{font-size:clamp(11px,.9cqw,15px)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.cta a,.cta button{border:1.5px solid #000;border-radius:99px;padding:.65em 1.4em .55em;text-decoration:none;color:#000;font-size:clamp(13px,1vw,17px);background:transparent;cursor:pointer}
+.cta a,.cta button{border:1.5px solid #000;border-radius:99px;padding:.65em 1.4em .55em;text-decoration:none;color:#000;font-size:clamp(13px,1cqw,17px);background:transparent;cursor:pointer}
 .cta a.main{background:#000;color:var(--cotton)}
 
 
@@ -350,6 +352,8 @@ button{font:inherit;color:inherit}
   @page{size:1440px 900px;margin:0}
   html,body{height:auto}
   #deck{height:auto;overflow:visible;scroll-snap-type:none}
+  .stage{position:relative!important;left:0!important;top:0!important;transform:none!important;width:1440px!important;height:900px!important;min-height:0!important}
+  .scr{width:1440px;overflow:hidden}
   .scr{height:900px;min-height:0;break-after:page;page-break-after:always;break-inside:avoid}
   .rail,.bar,.hint,.cta,.btn,#flipall,#relabel,.zoomrow .btn,.tl input,.act,.toggle{display:none!important}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -364,7 +368,7 @@ button{font:inherit;color:inherit}
   .flip .f,.flip .bk{position:static!important;transform:none!important;backface-visibility:visible!important;padding:.7em 1.2em}
   .flip .f small{display:none}
   .pack .in3{transform:none!important}
-  .pack img.bk,.noprint{display:none!important}
+  .pack img.bk,.noprint,#moon{display:none!important}
   .road > div{opacity:1!important;border-color:var(--yellow)!important}
   .printacts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
   .printacts .acard{animation:none;padding:14px}
@@ -376,19 +380,23 @@ button{font:inherit;color:inherit}
 
 /* ---------- strategy ---------- */
 #strategy{background:var(--cream)}
-.strat{flex:1;align-content:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,60px);margin-top:clamp(18px,2.2vw,36px);align-items:stretch}
-.sblocks{display:grid;gap:clamp(10px,1vw,16px)}
-.sb{background:var(--cotton);border-radius:16px;padding:clamp(14px,1.3vw,22px);display:grid;gap:8px;align-content:start}
-.sb .sv{font-size:clamp(14px,1.2vw,21px);line-height:1.3;letter-spacing:-.01em}
-.sb .go{font-size:clamp(10px,.75vw,13px);letter-spacing:.1em;text-transform:uppercase;color:var(--pink);text-decoration:none;justify-self:start}
+.strat{flex:1;align-content:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3cqw,60px);margin-top:clamp(18px,2.2cqw,36px);align-items:stretch}
+.sblocks{display:grid;gap:clamp(10px,1cqw,16px)}
+.sb{background:var(--cotton);border-radius:16px;padding:clamp(14px,1.3cqw,22px);display:grid;gap:8px;align-content:start}
+.sb .sv{font-size:clamp(14px,1.2cqw,21px);line-height:1.3;letter-spacing:-.01em}
+.sb .go{font-size:clamp(10px,.75cqw,13px);letter-spacing:.1em;text-transform:uppercase;color:var(--pink);text-decoration:none;justify-self:start}
 .sb .go:hover{text-decoration:underline}
 .mkt{width:100%;display:block;overflow:visible}
-.roadstrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:clamp(14px,1.6vw,24px);font-size:clamp(12px,.95vw,16px)}
+.roadstrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:clamp(14px,1.6cqw,24px);font-size:clamp(12px,.95cqw,16px)}
 .roadstrip .st{background:rgba(255,255,255,.55);border-radius:99px;padding:.5em 1.1em .4em}
 .roadstrip .ar{opacity:.6}
 
 /* ---------- responsive ---------- */
-@media (max-width:860px){
+@media (max-width:860px), (max-height:520px), (orientation:portrait){
+  .scr{height:auto;min-height:100vh;min-height:100dvh}
+  .stage{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:100vh;min-height:100dvh;transform:none;padding:clamp(20px,3.2cqw,56px) clamp(16px,5cqw,96px) clamp(20px,2.6cqw,44px)}
+}
+@media (max-width:860px), (orientation:portrait){
   #deck{scroll-snap-type:y proximity}
   .comp,.size,.mk,.two,.br,.act,.strat{grid-template-columns:1fr!important}
   .tg{grid-template-columns:1fr 1fr}
@@ -401,8 +409,8 @@ button{font:inherit;color:inherit}
   .tl .months span:nth-child(even){visibility:hidden}
   .ram span{display:none}
   .par{margin-left:0!important}
-  .h{font-size:clamp(26px,7.4vw,40px)!important}
-  .scene{width:118vw;right:-12vw;bottom:-4vw}
+  .h{font-size:clamp(26px,7.4cqw,40px)!important}
+  .scene{width:118cqw;right:-12cqw;bottom:-4cqw}
   .letter .words{margin-top:24px}
   .letter{min-height:78vh}
   .rail{display:none}
@@ -426,7 +434,7 @@ button{font:inherit;color:inherit}
 <main id="deck">
 
 <!-- ================= 0 · LETTER ================= -->
-<section class="scr" id="letter" data-name="The letter">
+<section class="scr" id="letter" data-name="The letter"><div class="stage">
   <div class="top"><span class="lab">HEC Paris · Market-Driven Leadership</span><span class="pg">01 / 10</span></div>
   <div class="letter">
     <div class="words">
@@ -437,14 +445,14 @@ button{font:inherit;color:inherit}
     <div class="scene" id="scene"><img src="master-element.png" alt="Children playing on giant fruit, the Dear Doha illustration"></div>
     <p class="hint fade d3">Scroll, swipe or press → <b>↓</b></p>
   </div>
-</section>
+</div></section>
 
 
 
 <!-- ================= STRATEGY ================= -->
-<section class="scr" id="strategy" data-name="Strategy">
+<section class="scr" id="strategy" data-name="Strategy"><div class="stage">
   <div class="top"><span class="lab">Our strategy</span><span class="pg">02 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
-  <h2 class="h" style="max-width:22em;font-size:clamp(28px,3.6vw,68px)">Win 1% to 3% of a growing market by being the treat mums can say yes to.</h2>
+  <h2 class="h" style="max-width:22em;font-size:clamp(28px,3.6cqw,68px)">Win 1% to 3% of a growing market by being the treat mums can say yes to.</h2>
   <div class="strat">
     <div class="sblocks">
       <div class="sb rise r1"><p class="cap">Objective</p><p class="sv">Prove by the end of 2027 that Doha mums will buy a fun fruit treat, and buy it again, before we pay for shelf space.</p><a href="#launch" class="go">Go to market · Measure →</a></div>
@@ -469,16 +477,16 @@ button{font:inherit;color:inherit}
         
         <text x="20" y="318" font-family="FG" font-size="15" font-weight="500" fill="#fe0082">Dear Doha: QAR 1.9m to 6.3m a year = 1% to 3% of fruit snacks</text>
       </svg>
-      <p class="sv" style="font-size:clamp(12px,.95vw,16px)">We count our sales from buyers up, not as a slice of the market (appendix A2). The market is the sense check: even our mid case needs only 3% of fruit snacks.</p>
+      <p class="sv" style="font-size:clamp(12px,.95cqw,16px)">We count our sales from buyers up, not as a slice of the market (appendix A2). The market is the sense check: even our mid case needs only 3% of fruit snacks.</p>
       <a href="#market" class="go">Market · Sizing →</a>
     </div>
   </div>
   <p class="src">Market: Euromonitor Passport 2026. QAR 193m covers fruit snacks for all ages, so our segment (children aged 5 to 9) is a part of it. Candy is shown for context and is not added to our market. Dear Doha estimate: low and mid cases, appendix A2.</p>
-</section>
+</div></section>
 
 <!-- ================= 1 · MARKET ================= -->
-<section class="scr" id="market" data-name="Market">
-  <span class="illus" style="right:6vw;top:4vw;width:11vw;height:12vw;--m:url(illus-gulf-boat.png);--c:var(--cream)"></span>
+<section class="scr" id="market" data-name="Market"><div class="stage">
+  <span class="illus" style="right:6cqw;top:8cqw;width:10cqw;height:11cqw;--m:url(illus-gulf-boat.png);--c:var(--cream)"></span>
   <div class="top"><span class="lab">Market</span><span class="pg">03 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">Fruit snacks are growing, and fruit rolls have no local brand.</h2>
   <div class="mk">
@@ -503,11 +511,11 @@ button{font:inherit;color:inherit}
   </div>
   </div>
   <p class="src">Source: Euromonitor Passport, Fruit Snacks in Qatar (2026): value, forecast to 2031 and brand shares. Our own sales estimate sits on the strategy screen and in appendix A2.</p>
-</section>
+</div></section>
 
 <!-- ================= 3 · MUM ================= -->
-<section class="scr" id="mum" data-name="The mum">
-  <span class="illus" style="right:-6vw;bottom:-6vw;width:24vw;height:30vw;--m:url(illus-palm-tree.png);--c:var(--pink);opacity:.5"></span>
+<section class="scr" id="mum" data-name="The mum"><div class="stage">
+  <span class="illus" style="right:-6cqw;bottom:-6cqw;width:24cqw;height:30cqw;--m:url(illus-palm-tree.png);--c:var(--pink);opacity:.5"></span>
   <div class="top"><span class="lab">The mum</span><span class="pg">04 / 10 <img src="mark-spiral-white.png" alt=""></span></div>
   <h2 class="h">Mums want to say yes, and schools already said no to sweets.</h2>
   <div class="two" style="position:relative;z-index:2">
@@ -529,12 +537,12 @@ button{font:inherit;color:inherit}
         <polyline class="ln" points="30,78 75,84 120,117 165,221 210,176 255,194 300,205 345,212 390,184 435,159 480,181 525,187 570,245"/>
         <g class="pt" fill="#fff1c7" font-family="FG" font-size="16">
           <circle cx="30" cy="78" r="6"/><circle cx="165" cy="221" r="6"/><circle cx="570" cy="245" r="6" fill="#a4075b" stroke="#fff1c7" stroke-width="3"/>
-          <text x="30" y="62" text-anchor="middle">13.7</text><text x="182" y="240">2.3</text><text x="600" y="212" text-anchor="end">0.4 · 2026, Passport estimate</text>
+          <text x="30" y="62" text-anchor="middle">13.7</text><text x="182" y="240">2.3</text><text x="584" y="250">0.4</text>
           <text x="30" y="275" text-anchor="middle" font-size="14">2014</text><text x="165" y="275" text-anchor="middle" font-size="14">2017</text><text x="390" y="275" text-anchor="middle" font-size="14">2022</text><text x="570" y="275" text-anchor="middle" font-size="14">2026</text>
         </g>
       </svg>
-      <p class="caveat">Sales kept growing, only more slowly. The timing matches the rule, which does not prove the rule caused it: oil prices and the 2017 blockade also affected spending.</p>
-      <div class="stats3 rise r4">
+      <p class="caveat">Sales kept growing, only more slowly (2026, the hollow dot, is an estimate). The timing matches the rule, which does not prove the rule caused it: oil prices and the 2017 blockade also affected spending.</p>
+      <div class="stats3 rise r4" style="margin-top:30px">
         <div class="stat"><b>12.5%</b><span>average growth before the rule</span></div>
         <div class="stat"><b>4.3%</b><span>average growth since</span></div>
         <div class="stat"><b>-2.1%</b><span>2026 after inflation <span class="est">estimate</span></span></div>
@@ -542,12 +550,12 @@ button{font:inherit;color:inherit}
     </div>
   </div>
   <p class="src">Sources: Euromonitor Passport, Sugar Confectionery in Qatar, year-on-year retail value growth, current prices, 2013 to 2026; 2026 is Passport's estimate for a year not yet complete; -2.1% at constant prices (modelled). MoPH school food guidelines (2016). Persona: team hypothesis, to validate with mums.</p>
-</section>
+</div></section>
 
 <!-- ================= 1 · COMPETITION ================= -->
-<section class="scr" id="comp" data-name="Competition">
+<section class="scr" id="comp" data-name="Competition"><div class="stage">
   <div class="top"><span class="lab">Competition</span><span class="pg">05 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
-  <h2 class="h" style="max-width:24em;font-size:clamp(28px,3.4vw,64px)">Children want fun, mums want honesty. Only BEAR comes close, and it is imported.</h2>
+  <h2 class="h" style="max-width:24em;font-size:clamp(28px,3.4cqw,64px)">Children want fun, mums want honesty. Only BEAR comes close, and it is imported.</h2>
   <div class="comp">
     <div class="mapwrap">
       <div class="map" id="map">
@@ -565,9 +573,9 @@ button{font:inherit;color:inherit}
     <div class="panel">
       <div class="card" id="card" aria-live="polite">
         <p class="cap">Our position</p>
-        <p style="font-size:clamp(15px,1.3vw,23px);line-height:1.3;letter-spacing:-.01em">For sugar-careful mums in Doha, Dear Doha is the treat as fun as sweets and as honest as fruit, made for Doha's lunchboxes and Ramadan.</p>
+        <p style="font-size:clamp(15px,1.3cqw,23px);line-height:1.3;letter-spacing:-.01em">For sugar-careful mums in Doha, Dear Doha is the treat as fun as sweets and as honest as fruit, made for Doha's lunchboxes and Ramadan.</p>
         <p class="note">Against BEAR, the closest rival: the same honesty and price, more fun, and a local and seasonal story it cannot copy. The next screen shows what this means for Maryam.</p>
-        <p class="note" style="font-size:.85em">Tap any brand on the map or in the price list to see its scores.</p>
+        <p class="note noprint" style="font-size:.85em">Tap any brand on the map or in the price list to see its scores.</p>
       </div>
       <div>
         <p class="cap" style="margin-bottom:8px">Doha shelf price, per 20 g</p>
@@ -576,17 +584,17 @@ button{font:inherit;color:inherit}
     </div>
   </div>
   <p class="src">Scores 1 to 5 and prices: team shelf check, Doha, October 2026 (assessment). Local dried fruit is shown at the middle of its range: honesty varies by seller from 2 to 5. Funday and Pandy are not sold in Doha and are left off the map.</p>
-</section>
+</div></section>
 
 
 <!-- ================= 4 · PROMISE ================= -->
-<section class="scr" id="promise" data-name="Promise">
-  <span class="illus" style="right:-2vw;bottom:-5vw;width:20vw;height:18vw;--m:url(illus-pearl-shell.png);--c:var(--orange)"></span>
+<section class="scr" id="promise" data-name="Promise"><div class="stage">
+  <span class="illus" style="right:-2cqw;bottom:-5cqw;width:20cqw;height:18cqw;--m:url(illus-pearl-shell.png);--c:var(--orange)"></span>
   <div class="top"><span class="lab">Value proposition</span><span class="pg">06 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">Real fruit, rolled into a treat the school allows.</h2>
   <div class="two" style="position:relative;z-index:2">
     <div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap"><p class="cap">What Maryam lives with · tap to see our answer</p><button class="btn" id="flipall">Show all answers</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap"><p class="cap">What Maryam lives with<span class="noprint"> · tap to see our answer</span></p><button class="btn" id="flipall">Show all answers</button></div>
       <div class="flips" id="flips"><button class="flip first rise r1" aria-pressed="false"><span class="in3"><span class="f">School bans sweets<small>tap</small></span><span class="bk"><i>Dear Doha →</i> 100% fruit: lunchbox approved</span></span></button>
 <button class="flip rise r2" aria-pressed="false"><span class="in3"><span class="f">Can't spot sugar on labels<small>tap</small></span><span class="bk"><i>Dear Doha →</i> One ingredient: fruit. 0 g added sugar</span></span></button>
 <button class="flip rise r3" aria-pressed="false"><span class="in3"><span class="f">Omar gets bored of plain fruit<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Colourful, playful flavours, with local limited editions</span></span></button>
@@ -596,23 +604,23 @@ button{font:inherit;color:inherit}
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap"><p class="cap">Read both labels</p><button class="btn" id="relabel">Read again</button></div>
       <div class="labels">
-        <div class="lbx ours"><p class="cap">Dear Doha · ingredients</p><p class="ing" style="font-size:clamp(20px,1.8vw,32px);font-weight:500">Fruit.</p><p class="count" style="margin-top:auto">1</p><p style="font-size:.85em">ingredient</p></div>
+        <div class="lbx ours"><p class="cap">Dear Doha · ingredients</p><p class="ing" style="font-size:clamp(20px,1.8cqw,32px);font-weight:500">Fruit.</p><p class="count" style="margin-top:auto">1</p><p style="font-size:.85em">ingredient</p></div>
         <div class="lbx theirs"><p class="cap">A typical gummy · ingredients</p><p class="ing" id="gum"></p><p class="count" id="gumc" style="margin-top:auto">0</p><p style="font-size:.85em">ingredients</p></div>
       </div>
     </div>
   </div>
   <p class="src">Value Proposition Canvas from the target's jobs, pains and gains. Gummy list: typical ingredients of mainstream gummies; no brand shown. To test in the pilot: taste with children, school acceptance in practice.</p>
-</section>
+</div></section>
 
 <!-- ================= 5 · BRAND ================= -->
-<section class="scr" id="brand" data-name="Brand">
+<section class="scr" id="brand" data-name="Brand"><div class="stage">
   <div class="top"><span class="lab">Brand</span><span class="pg">07 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">A letter from Doha, signed with real fruit.</h2>
   <div class="br">
     <div class="col rise r1">
       <p class="cap">Name and voice</p>
       <img src="logo-stacked-black.png" alt="Dear Doha" style="width:min(60%,200px)">
-      <div><p class="k">Slogan</p><p style="font-style:italic;font-size:clamp(18px,1.6vw,28px)">love, real fruit.</p></div>
+      <div><p class="k">Slogan</p><p style="font-style:italic;font-size:clamp(18px,1.6cqw,28px)">love, real fruit.</p></div>
       <p class="v">Every pack reads like a letter: it opens with <i>Dear Doha</i> and is signed <i>love, real fruit.</i></p>
       <div><p class="k">Tone</p><p class="v">Honest, playful and unapologetically local.</p></div>
       <div><p class="k">Type</p><p class="v">Founders Grotesk for words, a handwritten script for the name.</p></div>
@@ -641,27 +649,27 @@ button{font:inherit;color:inherit}
     </div>
   </div>
   <p class="src">Brand identity built on Kapferer's identity prism (course method): physique and personality describe the sender, reflection and self-image the receiver; relationship and culture link the two. Arabic wordmark in design.</p>
-</section>
+</div></section>
 
 <!-- ================= 6 · PRODUCT ================= -->
-<section class="scr" id="product" data-name="Product">
+<section class="scr" id="product" data-name="Product"><div class="stage">
   <div class="top"><span class="lab">Product</span><span class="pg">08 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">Two flavours to pilot: one for the lunchbox, one for Ramadan.</h2>
   <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center">
-    <div style="display:grid;gap:clamp(12px,1.3vw,22px)">
+    <div style="display:grid;gap:clamp(12px,1.3cqw,22px)">
       <div class="sku rise r1">
         <div style="background:var(--cotton)"><p class="k">All year · from Jan 2027</p><p class="n">Tropical Blast</p><p class="d">Mango, pineapple</p></div>
         <div style="background:var(--pink);color:#fff"><p class="k">Limited · Ramadan 2027 only</p><p class="n">Berry Bunch, Ramadan Edition</p><p class="d">Mixed berries (Vimto inspired)</p></div>
       </div>
       <div class="pills rise r2"><span class="pill" style="background:var(--ice)">100% real fruit</span><span class="pill" style="background:var(--ice)">0 g additives</span><span class="pill" style="background:var(--ice)">2 fruit rolls · 20 g</span></div>
-      <div style="display:flex;gap:clamp(20px,3vw,48px)" class="rise r3">
-        <div class="stat"><b style="font-size:clamp(30px,3vw,56px)">QAR 8</b><span>single 20 g pack</span></div>
-        <div class="stat"><b style="font-size:clamp(30px,3vw,56px)">QAR 35</b><span>box of 5 · QAR 7 a pack</span></div>
+      <div style="display:flex;gap:clamp(20px,3cqw,48px)" class="rise r3">
+        <div class="stat"><b style="font-size:clamp(30px,3cqw,56px)">QAR 8</b><span>single 20 g pack</span></div>
+        <div class="stat"><b style="font-size:clamp(30px,3cqw,56px)">QAR 35</b><span>box of 5 · QAR 7 a pack</span></div>
       </div>
-      <p class="rise r4" style="font-size:clamp(12px,1vw,17px);line-height:1.4">Why two: Tropical Blast sells all year and builds the lunchbox habit; the Ramadan Edition sells only in Ramadan and tests gifting. A new flavour joins by Eid, and the range reaches 2 to 3 flavours by back to school.</p>
+      <p class="rise r4" style="font-size:clamp(12px,1cqw,17px);line-height:1.4">Why two: Tropical Blast sells all year and builds the lunchbox habit; the Ramadan Edition sells only in Ramadan and tests gifting. A new flavour joins by Eid, and the range reaches 2 to 3 flavours by back to school.</p>
       <div class="lunch rise r5" style="max-width:min(100%,330px)"><img src="lunchbox.jpg" alt="A child placing a Tropical Blast pack in a lunchbox next to a sandwich and an apple"><span class="stamp">Lunchbox approved</span></div>
     </div>
-    <div style="display:grid;gap:clamp(12px,1.2vw,20px)">
+    <div style="display:grid;gap:clamp(12px,1.2cqw,20px)">
       <p class="cap noprint">Tap a pack to turn it over</p>
       <div class="packs">
         <button class="pack rise r1" aria-label="Tropical Blast pack, tap to see the back"><span class="in3"><img src="tb-front.png" alt="Tropical Blast pack, front"><img class="bk" src="tb-back.png" alt="Tropical Blast pack, back"></span></button>
@@ -670,11 +678,11 @@ button{font:inherit;color:inherit}
     </div>
   </div>
   <p class="src">Packs and lunchbox: Dear Doha concept renders. Format and price benchmarked on BEAR Yoyos (20 g, 2 rolls, fruit only, about QAR 8). Same price for both flavours. Vimto is a registered brand: used here as a flavour reference for coursework only.</p>
-</section>
+</div></section>
 
 <!-- ================= 7 · LAUNCH ================= -->
-<section class="scr" id="launch" data-name="Launch">
-  <span class="illus" style="right:5vw;top:5vw;width:9vw;height:10vw;--m:url(illus-gulf-boat.png);--c:var(--burgundy)"></span>
+<section class="scr" id="launch" data-name="Launch"><div class="stage">
+  <span class="illus" style="right:5cqw;top:8.5cqw;width:8cqw;height:9cqw;--m:url(illus-gulf-boat.png);--c:var(--burgundy)"></span>
   <div class="top"><span class="lab">Go to market</span><span class="pg">09 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h" style="max-width:20em">Four activations in 2027, each timed to when Doha mums already buy treats.</h2>
   <div class="tl" id="tl">
@@ -689,23 +697,23 @@ button{font:inherit;color:inherit}
     <div class="aside" id="aside"><p><b>Drag along 2027</b> or tap a stop. Each activation proves one part of our objective, and each feeds sales data back through our own website.</p></div>
   </div>
   <p class="src">Own website runs throughout. Ramadan 2027 expected to start about 8 February, Garangao about 22 February and Eid al-Fitr about 10 March, subject to moon sighting.</p>
-</section>
+</div></section>
 
 <!-- ================= 8 · MEASURE ================= -->
-<section class="scr" id="measure" data-name="Measure">
-  <span class="illus" style="right:4vw;top:4vw;width:9vw;height:11vw;--m:url(illus-sparkle.png);--c:var(--cotton)"></span>
+<section class="scr" id="measure" data-name="Measure"><div class="stage">
+  <span class="illus" style="right:5cqw;top:8.5cqw;width:8cqw;height:9cqw;--m:url(illus-sparkle.png);--c:var(--cotton)"></span>
   <div class="top"><span class="lab">Measure</span><span class="pg">10 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">We commit to the shelf, and to growth, only when the numbers say so.</h2>
-  <div class="two" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-content:center">
+  <div class="two" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
     <div>
       <p class="cap" style="margin-bottom:10px">Pilot targets · team targets, not results</p>
       <div class="tg">
-        <div class="rise r1"><p class="cap">Ambassadors</p><div class="stat"><b data-count="300">300</b><span>pre-orders in 4 weeks</span></div><div class="stat"><b style="font-size:clamp(20px,1.8vw,32px)" data-count="40" data-suf="%">40%</b><span>via ambassador codes</span></div></div>
-        <div class="rise r2"><p class="cap">Garangao</p><div class="stat"><b data-count="80" data-suf="%">80%</b><span>of 500 boxes sold</span></div><div class="stat"><b style="font-size:clamp(20px,1.8vw,32px)" data-count="50" data-suf="%">50%</b><span>new buyers</span></div></div>
-        <div class="rise r3"><p class="cap">Label kiosk</p><div class="stat"><b data-count="50" data-suf="%">50%</b><span>of 1,000 tasters sign up</span></div><div class="stat"><b style="font-size:clamp(20px,1.8vw,32px)" data-count="10" data-suf="%">10%</b><span>buy within 30 days</span></div></div>
-        <div class="rise r4"><p class="cap">Workshops</p><div class="stat"><b data-count="90" data-suf="%">90%</b><span>of seats sold</span></div><div class="stat"><b style="font-size:clamp(20px,1.8vw,32px)" data-count="25" data-suf="%">25%</b><span>reorder within 60 days</span></div></div>
+        <div class="rise r1"><p class="cap">Ambassadors</p><div class="stat"><b data-count="300">300</b><span>pre-orders in 4 weeks</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="40" data-suf="%">40%</b><span>via ambassador codes</span></div></div>
+        <div class="rise r2"><p class="cap">Garangao</p><div class="stat"><b data-count="80" data-suf="%">80%</b><span>of 500 boxes sold</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="50" data-suf="%">50%</b><span>new buyers</span></div></div>
+        <div class="rise r3"><p class="cap">Label kiosk</p><div class="stat"><b data-count="50" data-suf="%">50%</b><span>of 1,000 tasters sign up</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="10" data-suf="%">10%</b><span>buy within 30 days</span></div></div>
+        <div class="rise r4"><p class="cap">Workshops</p><div class="stat"><b data-count="90" data-suf="%">90%</b><span>of seats sold</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="25" data-suf="%">25%</b><span>reorder within 60 days</span></div></div>
       </div>
-      <div class="econ rise r5"><span class="cap">Economics</span><span class="pill" style="background:var(--cotton)">Cost to make about QAR 2 to 3 <span class="est">estimate</span></span><span class="pill" style="background:var(--cotton)">Shelf fees only at the gate</span></div>
+      <div class="econ rise r5" style="margin-top:0"><span class="cap">Economics</span><span class="pill" style="background:var(--cotton)">Cost to make about QAR 2 to 3 <span class="est">estimate</span></span><span class="pill" style="background:var(--cotton)">Shelf fees only at the gate</span></div>
     </div>
     <div class="gatebox rise r3">
       <p class="cap">The gate · try the pilot results</p>
@@ -713,23 +721,23 @@ button{font:inherit;color:inherit}
       <div class="sl"><div class="top2"><span>Ramadan Edition: season stock sold before Garangao</span><span class="ok" id="g2v"></span></div><input type="range" id="g2" min="0" max="100" value="70" aria-label="Ramadan Edition sell-through"><span style="opacity:.7;font-size:.85em">Pass mark 60%</span></div>
       <div class="verdict" id="verdict"></div>
     </div>
+  <div class="roadstrip rise r6" style="grid-column:1/-1;margin-top:clamp(16px,2cqw,30px)"><span class="cap">If the gate opens</span><span class="st">Date and Pomegranate, made at scale</span><span class="ar">→</span><span class="st">Stuffed Majdool dates for Ramadan and Eid gifting</span><span class="ar">→</span><span class="st">The GCC, starting with Saudi Arabia and the UAE</span><span style="opacity:.75">Each step only if demand proves it.</span></div>
   </div>
 
-  <div class="roadstrip rise r6"><span class="cap">If the gate opens</span><span class="st">Date and Pomegranate, made at scale</span><span class="ar">→</span><span class="st">Stuffed Majdool dates for Ramadan and Eid gifting</span><span class="ar">→</span><span class="st">The GCC, starting with Saudi Arabia and the UAE</span><span style="opacity:.75">Each step only if demand proves it.</span></div>
   <p class="src">All figures are team targets, not results. Cost to make: industry rule of thumb of about a third of retail price, to confirm with a co-packer. Selling direct first avoids retailer listing fees until demand is proven.</p>
-</section>
+</div></section>
 
 <!-- ================= A1 · EVIDENCE ================= -->
-<section class="scr" id="evidence" data-name="Evidence">
+<section class="scr" id="evidence" data-name="Evidence"><div class="stage">
   <div class="top"><span class="lab">Appendix A1 · Evidence</span><span class="pg">A1 <img src="mark-spiral-black.png" alt=""></span></div>
-  <h2 class="h" style="font-size:clamp(28px,3.4vw,64px)">Every number, where it comes from, and how sure we are.</h2>
+  <h2 class="h" style="font-size:clamp(28px,3.4cqw,64px)">Every number, where it comes from, and how sure we are.</h2>
   <div class="chips" role="group" aria-label="Filter by grade"><button class="btn on" data-f="all">All</button><button class="btn" data-f="Fact">Fact</button><button class="btn" data-f="Proxy">Proxy</button><button class="btn" data-f="Estimate">Estimate</button><button class="btn" data-f="Assessment">Assessment</button></div>
   <div class="etab" id="etab"><span class="hd">Figure</span><span class="hd">Value</span><span class="hd">Source and date</span><span class="hd">Grade</span><span data-g="Fact">Fruit snacks, Qatar</span><span data-g="Fact">QAR 193m (2026), 253m (2031)</span><span data-g="Fact">Passport, Fruit Snacks in Qatar, 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">Processed fruit snack brands</span><span data-g="Fact">0 tracked</span><span data-g="Fact">Passport, 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">School rule</span><span data-g="Fact">Sweets banned, real fruit allowed</span><span data-g="Fact">MoPH school food guidelines, from Oct 2016</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Proxy">Sugar confectionery, Qatar</span><span data-g="Proxy">QAR 174m; -2.1% real (2026)</span><span data-g="Proxy">Passport, 2026 (modelled)</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">Candy growth before / after 2016</span><span data-g="Proxy">12.5% / 4.3% a year</span><span data-g="Proxy">Passport, current prices, 2013 to 2026</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">Channels, Qatar</span><span data-g="Proxy">Hypermarkets 48%, supermarkets 25%</span><span data-g="Proxy">Passport, processed fruit and vegetables, 2025</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">GCC processed fruit</span><span data-g="Proxy">USD 758m; Saudi + UAE 79%</span><span data-g="Proxy">Statista Market Insights, 2026</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Estimate">Children aged 5 to 9</span><span data-g="Estimate">about 156k</span><span data-g="Estimate">Statista: 0 to 14 minus 0 to 4, halved</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Estimate">Dear Doha sales estimate, low / mid / high</span><span data-g="Estimate">QAR 1.9m / 6.3m / 15.8m a year</span><span data-g="Estimate">Built from buyers up, appendix A2; 1% to 3% of fruit snacks</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Estimate">Cost to make a pack</span><span data-g="Estimate">about QAR 2 to 3</span><span data-g="Estimate">Industry rule of thumb, to confirm with a co-packer</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Assessment">Competitor scores and prices</span><span data-g="Assessment">see Competition</span><span data-g="Assessment">Team shelf check, Doha, Oct 2026</span><span data-g="Assessment" class="g-Assessment">Assessment</span><span data-g="Assessment">Pilot targets</span><span data-g="Assessment">see Measure</span><span data-g="Assessment">Team targets, not results</span><span data-g="Assessment" class="g-Assessment">Assessment</span></div>
   <p class="legend">Fact = researched figure for Qatar. Proxy = wider category or modelled figure. Estimate = our calculation, with assumptions shown. Assessment = team judgement.</p>
-</section>
+</div></section>
 
 <!-- ================= 2 · SIZING ================= -->
-<section class="scr" id="size" data-name="Sizing">
+<section class="scr" id="size" data-name="Sizing"><div class="stage">
   <div class="top"><span class="lab">Appendix A2 · Sizing</span><span class="pg">A2 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">How big could Dear Doha be? Move our assumptions and see.</h2>
   <div class="size">
@@ -758,26 +766,29 @@ button{font:inherit;color:inherit}
     </div>
   </div>
   <p class="src">Children: Statista, Qatar population 0 to 14 (475.9k) minus 0 to 4 (163.4k), halved for ages 5 to 9 (estimate). Fruit snacks: Euromonitor Passport 2026. We are confident in the method and the child count; the three sliders are our assumptions, and the pilot's website data tests them.</p>
-</section>
+</div></section>
 
 
 <!-- ================= CLOSE ================= -->
-<section class="scr" id="close" data-name="Thank you">
+<section class="scr" id="close" data-name="Thank you"><div class="stage">
   <div class="top" style="width:100%"><span class="lab">HEC Paris · Market-Driven Leadership · Prof. G. Kretz</span><span class="pg">Group 6</span></div>
   <div class="signoff">
     <p class="love">love, real fruit.</p>
-    <img src="logo-stacked-black.png" alt="Dear Doha" class="fade d1" style="width:clamp(140px,14vw,240px)">
+    <img src="logo-stacked-black.png" alt="Dear Doha" class="fade d1" style="width:clamp(140px,14cqw,240px)">
     <p class="meta fade d1">Group 6 · HEC Paris EMBA · 2026</p>
     <div class="cta fade d2"><a class="main" href="dear-doha-deck.pdf" download>Download the PDF</a><button id="restart">Back to the letter</button></div>
   </div>
-  <div class="scene" style="width:min(52vw,900px)"><img src="master-element.png" alt=""></div>
-</section>
+  <div class="scene" style="width:min(52cqw,900px)"><img src="master-element.png" alt=""></div>
+</div></section>
 
 </main>
 
 <script>
 (() => {
   const deck = document.getElementById('deck');
+  const fit = () => document.documentElement.style.setProperty('--k', Math.min(innerWidth/1440, innerHeight/900));
+  fit(); addEventListener('resize', fit);
+
   const secs = [...document.querySelectorAll('.scr')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -856,7 +867,7 @@ button{font:inherit;color:inherit}
       <div class="row"><span>Fun for children</span><span class="meter"><b></b></span><span>${b.f} / 5</span></div>
       <div class="row"><span>Honest ingredients</span><span class="meter"><b></b></span><span>${b.range?'2 to 5':b.h+' / 5'}</span></div>
       <div class="row"><span>Price per 20 g</span><span></span><span>${b.p}</span></div>
-      <p class="note">${b.note}</p>${b.dd?WIN.replace(/<p class="note" style[^]*$/,''):''}`;
+      <p class="note">${b.note}</p>${b.dd?WIN.replace(/<p class="note noprint"[^]*$/,''):''}`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       const m = card.querySelectorAll('.meter b'); m[0].style.width=(b.f/5*100)+'%'; m[1].style.width=(b.h/5*100)+'%';
     }));
