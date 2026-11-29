@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -274,19 +275,6 @@ button{font:inherit;color:inherit}
 /* ---------- launch ---------- */
 #launch{background:var(--aqua)}
 #launch .h,#launch .lab{color:var(--burgundy)}
-.tl{position:relative;margin-top:clamp(20px,2.4cqw,40px);padding-top:72px}
-.tl .track{position:relative;height:6px;background:var(--burgundy);border-radius:99px}
-.tl .ram{position:absolute;top:-10px;height:26px;background:rgba(164,7,91,.2);border-radius:6px}
-.tl .ram span{position:absolute;bottom:calc(100% + 4px);left:0;font-size:clamp(9px,.7cqw,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--burgundy);white-space:nowrap}
-.tl .stop{position:absolute;top:-9px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--aqua);border:3px solid var(--burgundy);cursor:pointer;padding:0;transition:.25s}
-.tl .stop.on{background:var(--burgundy);transform:scale(1.25)}
-.tl .stop.gate{border-color:#000}
-.tl .stop.gate.on{background:#000}
-.tl .stop small{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(10px,.8cqw,13px);color:var(--burgundy)}
-.tl .months{display:flex;justify-content:space-between;margin-top:42px;font-size:clamp(9px,.7cqw,12px);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-.tl input{position:absolute;left:0;right:0;top:62px;width:100%;margin:0;opacity:0;height:30px;cursor:grab}
-.moon{position:absolute;top:0;width:36px;height:36px;margin-left:-18px;transition:left .15s linear;pointer-events:none}
-.par{margin-top:14px;border:1.5px dashed var(--burgundy);border-radius:99px;padding:.5em 1.2em;font-size:clamp(11px,.85cqw,14px);color:var(--burgundy);margin-left:var(--pl,22%)}
 .act{margin-top:clamp(16px,1.8cqw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.4cqw,40px);align-items:start}
 .acard{background:var(--cotton);border-radius:16px;padding:clamp(14px,1.4cqw,24px);display:grid;gap:8px;animation:pop .45s var(--ease)}
 .acard.dark{background:#000;color:var(--aqua)}
@@ -355,7 +343,7 @@ button{font:inherit;color:inherit}
   .stage{position:relative!important;left:0!important;top:0!important;transform:none!important;width:1440px!important;height:900px!important;min-height:0!important}
   .scr{width:1440px;overflow:hidden}
   .scr{height:900px;min-height:0;break-after:page;page-break-after:always;break-inside:avoid}
-  .rail,.bar,.hint,.cta,.btn,#flipall,#relabel,.zoomrow .btn,.tl input,.act,.toggle{display:none!important}
+  .rail,.bar,.hint,.cta,.btn,#flipall,#relabel,.zoomrow .btn,.act,.toggle{display:none!important}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .fade,.rise,.scene,.dot,.face,.caveat,.chart .pt,.chart .rl,.stamp{opacity:1!important;transform:none!important;margin-top:0!important}
   .stamp{transform:rotate(-4deg)!important}
@@ -374,7 +362,6 @@ button{font:inherit;color:inherit}
   .printacts .acard{animation:none;padding:14px}
   .printacts .acard .t{font-size:20px}
   .printacts .acard .g{grid-template-columns:3.8em 1fr;font-size:11.5px}
-  #launch .par{margin-top:8px}
 }
 
 
@@ -405,10 +392,8 @@ button{font:inherit;color:inherit}
   .sku{grid-template-columns:1fr}
   #brand .col img[alt='Dear Doha']{width:130px!important}
   .etab{font-size:10px;grid-template-columns:1.4fr 1.2fr 1.6fr .9fr}
-  .tl .stop small{font-size:9px}
-  .tl .months span:nth-child(even){visibility:hidden}
-  .ram span{display:none}
-  .par{margin-left:0!important}
+  .steps,.lgrid{grid-template-columns:1fr!important}
+  .steps > *,.lgrid > *{grid-column:auto!important}
   .h{font-size:clamp(26px,7.4cqw,40px)!important}
   .scene{width:118cqw;right:-12cqw;bottom:-4cqw}
   .letter .words{margin-top:24px}
@@ -425,6 +410,64 @@ button{font:inherit;color:inherit}
   #deck{scroll-behavior:auto}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* market: shelf stretches to the height of the chart column */
+#market .mk{align-items:stretch}
+.shelfcol{display:flex;flex-direction:column}
+.shelfcol .shelf{flex:1;grid-template-rows:1fr 1fr auto;gap:14px;padding:clamp(16px,1.6cqw,26px)}
+.shelfcol .shelf .row{height:100%;box-sizing:border-box;gap:10px;padding-bottom:8px}
+.shelfcol .shelf .row i{height:calc(var(--h,44px) * 1.4)}
+.shelfcol .shelf .row .gap{height:calc(52px * 1.4)}
+.shelfcol .shelf .row .gap b{font-size:clamp(11px,.9cqw,15px)}
+/* product: lunchbox photo spans the column, matching the pink card edge */
+#product .lunch{max-width:none!important;width:100%}
+#product .lunch img{aspect-ratio:16/7;object-fit:cover;object-position:50% 45%}
+
+
+/* launch: five aligned steps */
+.lgrid,.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:12px}
+.lgrid{margin-top:clamp(22px,2.4cqw,40px);row-gap:10px;color:var(--burgundy)}
+.lgrid > .steps{grid-column:1/-1;align-items:stretch}
+.steps .step{align-self:stretch}
+.rbr{grid-column:2/3;border-top:2px solid var(--burgundy);position:relative;height:12px}
+.rbr::before,.rbr::after{content:"";position:absolute;top:-2px;height:10px;border-left:2px solid var(--burgundy)}
+.rbr::before{left:0}.rbr::after{right:0}
+.rbr span{position:absolute;top:-22px;left:0;font-size:clamp(9px,.7cqw,12px);letter-spacing:.12em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.step{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(255,255,255,.45);border:2px solid transparent;border-radius:14px;padding:14px 16px 16px;display:grid;gap:6px;align-content:start;align-self:start;transition:background .2s,transform .2s;position:relative}
+.step:hover{background:rgba(255,255,255,.75)}
+.step:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.step .w{font-size:clamp(9px,.7cqw,12px);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.step .w i{font-style:normal;width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:11px;letter-spacing:0;font-weight:500}
+.step .nm{font-weight:500;font-size:clamp(16px,1.45cqw,24px);letter-spacing:-.02em;line-height:1.1;color:#000}
+.step .tg{display:inline-block;width:max-content;max-width:100%;white-space:nowrap;justify-self:start;font-size:clamp(10px,.75cqw,12px);line-height:1.3;border-radius:99px;padding:.25em .8em;font-style:italic;margin-top:4px}
+.step.on{background:var(--burgundy);color:#fff}
+.step.on .nm{color:#fff}
+.step.gate{border-color:#000;color:#000}
+.step.gate.on{background:#000;color:var(--aqua)}.step.gate.on .nm{color:var(--aqua)}
+.step.on::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top:11px solid var(--burgundy)}
+.step.gate.on::after{border-top-color:#000}
+.prep{grid-column:3/5;margin-right:-12px;position:relative;background:rgba(164,7,91,.12);border-radius:10px 0 0 10px;padding:9px 14px;font-size:clamp(11px,.82cqw,14px);line-height:1.35;display:grid;gap:2px;margin-top:14px}
+.prep b{font-weight:500}
+.prep::after{content:"";position:absolute;right:-18px;top:0;bottom:0;width:18px;background:rgba(164,7,91,.12);clip-path:polygon(0 0,100% 50%,0 100%)}
+#launch .act{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:12px;margin-top:16px;background:var(--cotton);border-radius:16px;padding:clamp(16px,1.6cqw,26px) 0;align-items:start;animation:pop .4s var(--ease)}
+#launch .act > .l{grid-column:1/4;padding:0 clamp(16px,1.6cqw,26px);display:grid;gap:8px}
+#launch .act > .r{grid-column:4/6;padding:0 clamp(16px,1.6cqw,26px) 0 0;color:var(--burgundy);font-size:clamp(12px,1cqw,17px);line-height:1.45}
+#launch .act.dark{background:#000;color:var(--aqua)}
+#launch .act.dark > .r{color:var(--aqua)}
+#launch .act .t{font-weight:500;font-size:clamp(20px,1.8cqw,32px);letter-spacing:-.02em;line-height:1.05}
+#launch .act .g{display:grid;grid-template-columns:4.8em 1fr;gap:5px 12px;font-size:clamp(12px,.92cqw,16px);line-height:1.35}
+#launch .act .g b{font-weight:500}
+
+
+/* phones: launch steps and detail stack in one column */
+@media (max-width:860px), (orientation:portrait){
+  .lgrid,.steps{grid-template-columns:1fr}
+  .rbr{grid-column:1/-1}
+  .prep{grid-column:1/-1;margin-right:0;border-radius:10px}
+  .prep::after{display:none}
+  .step.on::after{display:none}
+  #launch .act{grid-template-columns:1fr;row-gap:14px}
+  #launch .act > .l,#launch .act > .r{grid-column:1/-1;padding:0 16px}
+}
 </style>
 </head>
 <body>
@@ -500,7 +543,7 @@ button{font:inherit;color:inherit}
         <text x="558" y="10" font-size="16" font-family="FG" text-anchor="end" font-weight="500">QAR 253m · about +6% a year</text>
       </svg>
     </div>
-    <div class="rise r2">
+    <div class="rise r2 shelfcol">
       <p class="cap" style="margin-bottom:10px">The fruit snack shelf in Qatar</p>
       <div class="shelf">
         <div class="row"><i style="--h:40px"></i><i style="--h:52px"></i><i style="--h:34px"></i><i style="--h:46px"></i></div>
@@ -508,7 +551,6 @@ button{font:inherit;color:inherit}
         <p class="lbl">Passport tracks 0 brands and no sales in processed fruit snacks: the slot is open.</p>
       </div>
     </div>
-  </div>
   </div>
   <p class="src">Source: Euromonitor Passport, Fruit Snacks in Qatar (2026): value, forecast to 2031 and brand shares. Our own sales estimate sits on the strategy screen and in appendix A2.</p>
 </div></section>
@@ -685,18 +727,13 @@ button{font:inherit;color:inherit}
   <span class="illus" style="right:5cqw;top:8.5cqw;width:8cqw;height:9cqw;--m:url(illus-gulf-boat.png);--c:var(--burgundy)"></span>
   <div class="top"><span class="lab">Go to market</span><span class="pg">09 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h" style="max-width:20em">Four activations in 2027, each timed to when Doha mums already buy treats.</h2>
-  <div class="tl" id="tl">
-    <svg class="moon" id="moon" viewBox="0 0 40 40" aria-hidden="true"></svg>
-    <div class="track" id="track"><span class="ram" id="ram"><span>Ramadan · about 8 Feb to 9 Mar</span></span></div>
-    <div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
-    <input type="range" id="tlr" min="0" max="364" value="10" aria-label="Drag through 2027">
+  <div class="lgrid">
+    <p class="rbr"><span>Ramadan · about 8 Feb to 9 Mar</span></p>
+    <div class="steps" id="steps" role="tablist" aria-label="2027 activations"></div>
+    <p class="prep"><b>Shelf prep, from Eid to the gate</b>Supplier and co-packer quotes, certifications, registration. Sign nothing large until the gate.</p>
   </div>
-  <p class="par" id="par">From Eid: prepare for the shelf in parallel. Supplier and co-packer quotes, certifications, registration. Sign nothing large until the gate.</p>
-  <div class="act">
-    <div id="acard"></div>
-    <div class="aside" id="aside"><p><b>Drag along 2027</b> or tap a stop. Each activation proves one part of our objective, and each feeds sales data back through our own website.</p></div>
-  </div>
-  <p class="src">Own website runs throughout. Ramadan 2027 expected to start about 8 February, Garangao about 22 February and Eid al-Fitr about 10 March, subject to moon sighting.</p>
+  <div class="act" id="act"></div>
+  <p class="src">Our website takes pre-orders and collects sales data all year. Ramadan 2027 expected to start about 8 February, Garangao about 22 February and Eid al-Fitr about 10 March, subject to moon sighting.</p>
 </div></section>
 
 <!-- ================= 8 · MEASURE ================= -->
@@ -972,60 +1009,43 @@ button{font:inherit;color:inherit}
 
   /* launch: draggable 2027 */
   const STOPS = [
-    {d:10, label:'Jan', tag:['Tropical Blast','var(--yellow)','#000'], t:'Mum ambassadors + pre-orders',
+    {d:10, w:'January', label:'Mum ambassadors', tag:['Tropical Blast','var(--yellow)','#000'], t:'Mum ambassadors + pre\u2011orders',
      g:[['Goal','Awareness; prove demand before we make stock'],['Who','Sugar-careful mums of 5 to 9s'],['Where','Instagram and TikTok, sending to our website'],['Say','"The treat I can say yes to."'],['How','10 mums, personal discount codes, children tasting on camera'],['Proves','Demand: mums pre-order before we make stock']],
      why:'January is when schools return. Mums plan the lunchbox again, so the "lunchbox approved" message lands when they are choosing.'},
-    {d:52, label:'Garangao', tag:['Ramadan Edition','var(--pink)','#fff'], t:'Garangao box',
+    {d:52, w:'Ramadan · Feb', label:'Garangao box', tag:['Ramadan Edition','var(--pink)','#fff'], t:'Garangao box',
      g:[['Goal','First paid seasonal purchase'],['Who','Mums buying treats to give out on Garangao night'],['Where','Box designed with The Curated Studio, a local studio known for sustainable packaging; sold on our website'],['Say','"A Garangao box you are happy to give."'],['How','Limited illustrated box, packs of 10 and 20'],['Proves','Seasonal gifting: a limited pack sells out']],
      why:'Garangao is the mid-Ramadan night when children go door to door for sweets. Today those bags are mostly sugar and colours.'},
-    {d:68, label:'Eid', tag:['Tropical Blast + 1 new flavour','#000','var(--aqua)'], t:'Label challenge kiosk',
+    {d:68, w:'Eid · Mar', label:'Eid label kiosk', tag:['Tropical Blast + 1 new flavour','#000','var(--aqua)'], t:'Label challenge kiosk',
      g:[['What','Parents compare our label with a typical gummy\'s while their children taste'],['Goal','Trial and taste'],['Who','Families at a mall over Eid'],['Where','3-day kiosk, QR code to our website'],['Say','"Read both labels."'],['How','Free pack for a sign-up; children vote for the next flavour'],['Proves','Trial: families who taste go on to buy online']],
      why:'Eid brings families to the malls with time to stop. The Ramadan Edition has sold out by now, so the kiosk tests a new flavour instead.'},
-    {d:235, label:'Back to school', tag:['2 to 3 flavours','var(--yellow)','#000'], t:'Back-to-school workshops',
+    {d:235, w:'Late August', label:'School workshops', tag:['2 to 3 flavours','var(--yellow)','#000'], t:'Back-to-school workshops',
      g:[['Goal','Build the lunchbox habit; repeat purchase'],['Who','Mums preparing for the new term'],['Where','Partner bookshops and our website'],['Say','"Lunchbox approved. Real treat your school allows."'],['How','Ticket = a gift box of 5 that children personalise'],['Proves','Repeat: the lunchbox habit lasts into a new term']],
      why:'Late August is when the school shopping list is written. We want to be on it for the whole year.'},
-    {d:290, label:'Gate', gate:true, t:'Premium shelf test',
+    {d:290, w:'Q4 · Oct to Dec', label:'Premium shelf test', tag:['Gate · only if both packs pass','transparent','currentColor'], gate:true, t:'Premium shelf test',
      g:[['Where','Monoprix and premium-area stores'],['When','8 to 12 weeks in Q4 2027'],['Only if','Both packs pass their gate (see Measure)'],['Proves','The objective: demand and repeat buying, so shelf spend is justified']],
      why:'The shelf is the expensive step: listing fees, stock and packaging at scale. We only take it once the four tests have proved demand.'}
   ];
-  const track = $('#track'), tlr = $('#tlr'), moon = $('#moon'), acard = $('#acard'), aside = $('#aside');
-  const R0 = 38, R1 = 67; // Ramadan ~8 Feb to 9 Mar 2027
-  $('#ram').style.left = (R0/364*100)+'%'; $('#ram').style.width = ((R1-R0)/364*100)+'%';
-  $('#par').style.setProperty('--pl', (68/364*100)+'%');
+  const stepsEl = $('#steps'), act = $('#act');
   STOPS.forEach((st,i) => {
     const b = document.createElement('button');
-    b.className = 'stop'+(st.gate?' gate':''); b.style.left = (st.d/364*100)+'%';
-    b.innerHTML = `<small>${st.label}</small>`; b.setAttribute('aria-label', st.t);
-    b.addEventListener('click', () => { tlr.value = st.d; tl(); });
-    track.appendChild(b);
+    b.className = 'step'+(st.gate?' gate':''); b.setAttribute('role','tab');
+    b.innerHTML = `<span class="w"><i>${st.gate?'G':i+1}</i>${st.w}</span><span class="nm">${st.t}</span>`+
+      (st.tag?`<span class="tg" style="background:${st.tag[1]};color:${st.tag[2]};${st.gate?'border:1px solid currentColor':''}">${st.tag[0]}</span>`:'');
+    b.addEventListener('click', () => show(i));
+    stepsEl.appendChild(b);
   });
-  let lastStop = -1;
-  function moonPath(p){
-    const r=16, rx = Math.abs(Math.cos(2*Math.PI*p))*r;
-    if (p<.5){ const sw = p<.25?0:1; return `M20 4 A16 16 0 0 1 20 36 A${rx} 16 0 0 ${sw} 20 4Z`; }
-    const sw = p>.75?1:0; return `M20 4 A16 16 0 0 0 20 36 A${rx} 16 0 0 ${sw} 20 4Z`;
+  function show(k){
+    const st = STOPS[k];
+    $$('.step', stepsEl).forEach((b,i)=>{ b.classList.toggle('on', i===k); b.setAttribute('aria-selected', i===k); });
+    act.className = 'act'+(st.gate?' dark':'');
+    act.innerHTML = `<div class="l"><p class="t">${st.t}</p><div class="g">${st.g.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div></div>
+      <div class="r"><p class="cap" style="margin-bottom:8px">Why this moment</p><p>${st.why}</p></div>`;
+    act.style.animation='none'; act.offsetWidth; act.style.animation='';
   }
-  function tl(){
-    const d = +tlr.value;
-    moon.style.left = (d/364*100)+'%';
-    if (d>=R0-2 && d<=R1+2){
-      const p = Math.min(.98,Math.max(.03,(d-R0+1)/29.5));
-      moon.innerHTML = `<circle cx="20" cy="20" r="16" fill="none" stroke="#a4075b" stroke-width="1.5"/><path d="${moonPath(p)}" fill="#a4075b"/>`;
-      moon.style.opacity = 1;
-    } else { moon.innerHTML = `<circle cx="20" cy="20" r="7" fill="#a4075b"/>`; moon.style.opacity = .9; }
-    let k = 0; STOPS.forEach((st,i)=>{ if (d >= st.d-6) k = i; });
-    $$('.stop', track).forEach((b,i)=>b.classList.toggle('on', i===k));
-    if (k!==lastStop){
-      lastStop = k; const st = STOPS[k];
-      acard.innerHTML = `<div class="acard${st.gate?' dark':''}">${st.tag?`<span class="tag" style="background:${st.tag[1]};color:${st.tag[2]}">${st.tag[0]}</span>`:''}
-        <p class="t">${st.t}</p><div class="g">${st.g.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div></div>`;
-      aside.innerHTML = `<p class="cap" style="margin-bottom:8px">Why this moment</p><p>${st.why}</p>`;
-    }
-  }
-  tlr.addEventListener('input', tl); tl();
+  show(0);
   const pa = document.createElement('div'); pa.className = 'printacts';
   pa.innerHTML = STOPS.map(st => `<div class="acard${st.gate?' dark':''}">${st.tag?`<span class="tag" style="background:${st.tag[1]};color:${st.tag[2]}">${st.tag[0]}</span>`:''}<p class="t">${st.t}</p><div class="g">${st.g.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div></div>`).join('');
-  document.querySelector('#launch .act').after(pa);
+  act.after(pa);
   addEventListener('beforeprint', () => { secs.forEach(x=>x.classList.add('in')); $$('#gum span').forEach(x=>x.classList.add('on')); gumc.textContent='8+'; zoom(1); $$('#road > div').forEach(d=>d.classList.add('lit')); $$('[data-count]').forEach(el=>el.textContent=(el.dataset.pre||'')+el.dataset.count+(el.dataset.suf||'')); });
 
 
