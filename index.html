@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -350,6 +349,7 @@ button{font:inherit;color:inherit}
   .logo .l1,.logo .l2{clip-path:none!important}
   .signoff .love{clip-path:none!important}
   .chart .ln,.spark path{stroke-dashoffset:0!important}
+  .tam .c,.tam .lb{transform:none!important;opacity:1!important;animation:none!important}
   .lbx .ing span{opacity:1!important}
   .flip{height:auto!important}
   .flip .in3{transform:none!important;display:grid!important;grid-template-columns:1fr 1.25fr;gap:6px;height:auto!important}
@@ -392,7 +392,9 @@ button{font:inherit;color:inherit}
   .sku{grid-template-columns:1fr}
   #brand .col img[alt='Dear Doha']{width:130px!important}
   .etab{font-size:10px;grid-template-columns:1.4fr 1.2fr 1.6fr .9fr}
-  .steps,.lgrid{grid-template-columns:1fr!important}
+  .steps,.lgrid,.vpc{grid-template-columns:1fr!important}
+  .vpc > *{grid-column:auto!important;grid-row:auto!important;margin-left:0!important}
+  .groups p:not(.cap){grid-template-columns:1fr}
   .steps > *,.lgrid > *{grid-column:auto!important}
   .h{font-size:clamp(26px,7.4cqw,40px)!important}
   .scene{width:118cqw;right:-12cqw;bottom:-4cqw}
@@ -404,12 +406,14 @@ button{font:inherit;color:inherit}
   .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){
+  .tam .c,.tam .lb{transform:none!important;opacity:1!important;transition:none!important}.tam .c3 .low{animation:none!important}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .logo .l1,.logo .l2{clip-path:none}
   .fade,.scene,.dot{opacity:1!important;transform:none!important;margin-top:0!important}
   #deck{scroll-behavior:auto}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
 /* market: shelf stretches to the height of the chart column */
 #market .mk{align-items:stretch}
 .shelfcol{display:flex;flex-direction:column}
@@ -457,6 +461,53 @@ button{font:inherit;color:inherit}
 #launch .act .g{display:grid;grid-template-columns:4.8em 1fr;gap:5px 12px;font-size:clamp(12px,.92cqw,16px);line-height:1.35}
 #launch .act .g b{font-weight:500}
 
+/* market: chain, circles, verdict */
+.chain{margin-top:clamp(10px,1cqw,16px);font-size:clamp(11px,.85cqw,14px);letter-spacing:.02em;position:relative;z-index:2;opacity:.85}
+.chain i{font-style:normal;opacity:.5;margin:0 4px}
+.chain b{font-weight:500}
+.verdict4{margin-top:clamp(12px,1.4cqw,22px);font-size:clamp(12px,.95cqw,16px);position:relative;z-index:2}
+.verdict4 .cap{margin-right:8px}
+.verdict4 b{font-weight:500}
+
+.tamcol{display:flex;flex-direction:column}
+.tam{width:100%;overflow:visible;display:block;margin-top:auto}
+.tam .c circle{stroke:#000;stroke-width:1.5}
+.tam .c1 circle{fill:rgba(255,241,199,.35)}
+.tam .c2 circle{fill:rgba(255,241,199,.85)}
+.tam .c3 .mid{fill:none;stroke:var(--pink);stroke-width:2;stroke-dasharray:4 4}
+.tam .c3 .low{fill:var(--pink);stroke:none}
+.tam .c{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform 1s var(--ease)}
+.in .tam .c{transform:scale(1)}
+.in .tam .c1{transition-delay:.3s}.in .tam .c2{transition-delay:1s}.in .tam .c3{transition-delay:1.7s}
+.in .tam .c3 .low{animation:somp 2.4s 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes somp{50%{transform:scale(1.25)}}
+.tam .lb{opacity:0;transform:translateX(12px);transition:opacity .6s,transform .6s var(--ease)}
+.in .tam .lb{opacity:1;transform:none}
+.in .tam .l1{transition-delay:.9s}.in .tam .l2{transition-delay:1.6s}.in .tam .l3{transition-delay:2.3s}
+.tam line{stroke:#000;stroke-width:1.2}
+.tam text{font-family:FG,sans-serif;fill:#000}
+.tam .n{font-size:24px;font-weight:500;letter-spacing:-.02em}
+.tam .k{font-size:13px}
+.tam .s{font-size:11px;opacity:.7}
+/* mum: groups considered */
+.groups{margin-top:16px;display:grid;gap:5px;font-size:clamp(11px,.82cqw,14px)}
+.groups .cap{color:var(--yellow);margin-bottom:2px}
+.groups p:not(.cap){display:grid;grid-template-columns:13.5em 1fr;gap:10px;opacity:.75}
+.groups p.pick{opacity:1;color:var(--yellow)}
+.groups b{font-weight:500}
+/* value proposition canvas: one row per need, read across */
+.vpc{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:0;margin-top:clamp(14px,1.6cqw,28px);position:relative;z-index:2;font-size:clamp(10px,.78cqw,13px);line-height:1.3}
+.vpc .vh{grid-row:1;font-size:clamp(9px,.7cqw,12px);letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);padding:0 10px 6px}
+.vpc .vh.cust{grid-column:1/4}.vpc .vh.vmap{grid-column:4/7;margin-left:14px}
+.vpc .ch,.vpc span{padding:6px 10px;background:rgba(255,255,255,.6)}
+.vpc .ch{font-weight:500;font-size:clamp(11px,.85cqw,14px);padding-top:9px}
+.vpc .m{background:#fff}
+.vpc .m1{margin-left:14px}
+.vpc span{border-top:1px solid rgba(164,7,91,.15)}
+.vpc .ch:nth-of-type(1){border-top-left-radius:12px}.vpc .ch:nth-of-type(3){border-top-right-radius:12px}
+.vpc .ch:nth-of-type(4){border-top-left-radius:12px}.vpc .ch:nth-of-type(6){border-top-right-radius:12px}
+.vpc span:nth-last-of-type(6){border-bottom-left-radius:12px}.vpc span:nth-last-of-type(4){border-bottom-right-radius:12px}
+.vpc span:nth-last-of-type(3){border-bottom-left-radius:12px}.vpc span:nth-last-of-type(1){border-bottom-right-radius:12px}
 
 /* phones: launch steps and detail stack in one column */
 @media (max-width:860px), (orientation:portrait){
@@ -532,15 +583,17 @@ button{font:inherit;color:inherit}
   <span class="illus" style="right:6cqw;top:8cqw;width:10cqw;height:11cqw;--m:url(illus-gulf-boat.png);--c:var(--cream)"></span>
   <div class="top"><span class="lab">Market</span><span class="pg">03 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">Fruit snacks are growing, and fruit rolls have no local brand.</h2>
+  <p class="chain rise r1">Packaged food <i>›</i> Sweet biscuits, snack bars and fruit snacks, QAR 463m <i>›</i> Fruit snacks, QAR 193m <i>›</i> <b>Fruit rolls for children 5 to 9: no tracked sales</b></p>
   <div class="mk">
-    <div class="rise r1">
-      <div class="stat big"><b data-count="193" data-pre="QAR " data-suf="m">QAR 193m</b><span>Fruit snacks in Qatar, 2026</span><em>Passport · fact</em></div>
-      <svg class="spark" viewBox="0 0 560 140" aria-label="Rising to QAR 253m by 2031">
-        <path d="M8 112 C 150 102, 300 78, 550 26"/>
-        <circle cx="8" cy="112" r="6" fill="#000"/><circle cx="550" cy="26" r="6" fill="#000"/>
-        <text x="2" y="136" font-size="14" font-family="FG">2026</text>
-        <text x="558" y="136" font-size="14" font-family="FG" text-anchor="end">2031</text>
-        <text x="558" y="10" font-size="16" font-family="FG" text-anchor="end" font-weight="500">QAR 253m · about +6% a year</text>
+    <div class="rise r1 tamcol">
+      <p class="cap" style="margin-bottom:10px">How much of it is ours · drawn to scale</p>
+      <svg class="tam" viewBox="0 0 600 330" aria-label="Fruit snacks QAR 193m; children 5 to 9 we can reach QAR 37m; our target QAR 1.9m to 6.3m">
+        <g class="c c1"><circle cx="160" cy="168" r="150"/></g>
+        <g class="c c2"><circle cx="160" cy="252" r="66"/></g>
+        <g class="c c3"><circle class="mid" cx="160" cy="291" r="27"/><circle class="low" cx="160" cy="303" r="15"/></g>
+        <g class="lb l1"><line x1="266" y1="62" x2="330" y2="62"/><text x="338" y="58" class="n" data-count="193" data-pre="QAR " data-suf="m">QAR 193m</text><text x="338" y="80" class="k">TAM · fruit snacks in Qatar, all ages</text><text x="338" y="98" class="s">+6% a year to QAR 253m by 2031 · Passport, fact</text></g>
+        <g class="lb l2"><line x1="210" y1="208" x2="330" y2="208"/><text x="338" y="204" class="n" data-count="37" data-pre="QAR " data-suf="m">QAR 37m</text><text x="338" y="226" class="k">SAM · children 5 to 9 we can reach</text><text x="338" y="244" class="s">156k × 50% × 5 packs × QAR 8 × 12 · estimate</text></g>
+        <g class="lb l3"><line x1="187" y1="291" x2="330" y2="291"/><text x="338" y="287" class="n">QAR 1.9m to 6.3m</text><text x="338" y="309" class="k">SOM · our target, low to mid case</text><text x="338" y="327" class="s">1% to 3% of fruit snacks · estimate, appendix A2</text></g>
       </svg>
     </div>
     <div class="rise r2 shelfcol">
@@ -548,11 +601,12 @@ button{font:inherit;color:inherit}
       <div class="shelf">
         <div class="row"><i style="--h:40px"></i><i style="--h:52px"></i><i style="--h:34px"></i><i style="--h:46px"></i></div>
         <div class="row"><i style="--h:48px"></i><i style="--h:38px"></i><span class="gap"><b>Fruit rolls<br>no local brand</b></span><i style="--h:44px"></i></div>
-        <p class="lbl">Passport tracks 0 brands and no sales in processed fruit snacks: the slot is open.</p>
+        <p class="lbl">QAR 193m is dried fruit, mostly sold without a brand. Fruit rolls (processed fruit snacks) have no tracked sales: the slot is open.</p>
       </div>
     </div>
   </div>
-  <p class="src">Source: Euromonitor Passport, Fruit Snacks in Qatar (2026): value, forecast to 2031 and brand shares. Our own sales estimate sits on the strategy screen and in appendix A2.</p>
+  <p class="verdict4 rise r3"><span class="cap">Verdict</span> Growing, big enough for a pilot, profitable if we sell direct first (cost about QAR 2 to 3 against QAR 8), and a niche we can win. <b>We enter with a pilot.</b></p>
+  <p class="src">Sources: Euromonitor Passport, Qatar 2026: Sweet Biscuits, Snack Bars and Fruit Snacks (market sizes, QAR 463m in 2026, 580m in 2031) and its category report (fruit snacks value, forecast to 2031, brand shares). SAM and SOM are our estimates, appendix A2. No database tracks fruit rolls on their own (Passport; Statista, Qatar, GCC and Europe; checked Dec 2026).</p>
 </div></section>
 
 <!-- ================= 3 · MUM ================= -->
@@ -569,6 +623,14 @@ button{font:inherit;color:inherit}
         <p class="cap">The rule · MoPH, since October 2016</p>
         <p>Qatar's Ministry of Public Health school food guidelines keep sweets and candy out of schools. Real and dried fruit with no added sugar are allowed.</p>
         <p style="opacity:.9">So Maryam's "no" is already written into the lunchbox. Dear Doha is built to fit inside it.</p>
+      </div>
+      <div class="groups rise r4">
+        <p class="cap">Customer groups we considered</p>
+        <p class="pick"><b>Mums of children 5 to 9 ✓</b><span>The school rule creates the need, and mums decide. Children choose the flavour.</span></p>
+        <p><b>Parents of toddlers, 1 to 4</b><span>No lunchbox rule yet; Organix and BEAR already serve them.</span></p>
+        <p><b>Older children and teens</b><span>Buy for themselves and care less about a clean label.</span></p>
+        <p><b>Adults snacking healthily</b><span>A crowded shelf, and the fun for children does not apply.</span></p>
+        <p><b>Seasonal gift buyers</b><span>Reached through the Ramadan Edition, not the core target.</span></p>
       </div>
     </div>
     <div class="chart">
@@ -634,13 +696,46 @@ button{font:inherit;color:inherit}
   <span class="illus" style="right:-2cqw;bottom:-5cqw;width:20cqw;height:18cqw;--m:url(illus-pearl-shell.png);--c:var(--orange)"></span>
   <div class="top"><span class="lab">Value proposition</span><span class="pg">06 / 10 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h">Real fruit, rolled into a treat the school allows.</h2>
-  <div class="two" style="position:relative;z-index:2">
+  <div class="vpc rise r1">
+    <p class="vh cust">Customer profile · Maryam</p><p class="vh vmap">Value map · Dear Doha</p>
+    <b class="ch">Jobs</b>
+    <b class="ch">Pains</b>
+    <b class="ch">Gains</b>
+    <b class="ch m m1">Products</b>
+    <b class="ch m">Pain relievers</b>
+    <b class="ch m">Gain creators</b>
+    <span class="c">Pack a lunchbox the school accepts</span>
+    <span class="c">Sweets are banned at school, and sugar hides in long labels</span>
+    <span class="c">Saying yes without guilt, trusting the pack at a glance</span>
+    <span class="m m1">Real fruit rolls</span>
+    <span class="m">100% fruit, one ingredient on the label: the school allows it</span>
+    <span class="m">A letter on the back saying plainly what is inside</span>
+    <span class="c">Give Omar a treat he enjoys</span>
+    <span class="c">Omar gets bored of plain fruit</span>
+    <span class="c">Omar eats it instead of bringing it home</span>
+    <span class="m m1">Unique fun flavours</span>
+    <span class="m">Fun flavours and playful illustrations</span>
+    <span class="m">Children vote for the next flavour</span>
+    <span class="c">Share treats at Garangao and Eid</span>
+    <span class="c">Celebration treats are mostly sugar</span>
+    <span class="c">A treat that belongs to Doha's moments</span>
+    <span class="m m1">Special editions for local celebrations</span>
+    <span class="m">Editions made only of fruit</span>
+    <span class="m">Garangao and Eid gift boxes in compostable packaging, designed with a local studio</span>
+    <span class="c">Keep treats ready for the week</span>
+    <span class="c">Buying a single pack every time</span>
+    <span class="c">The right size for every occasion</span>
+    <span class="m m1">A variety of pack sizes</span>
+    <span class="m">Single packs, boxes of 5, compostable gift boxes of 10 and 20</span>
+    <span class="m">The box of 5 costs QAR 7 a pack instead of QAR 8</span>
+  </div>
+  <div class="two" style="position:relative;z-index:2;margin-top:clamp(14px,1.4cqw,24px);align-content:start">
     <div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap"><p class="cap">What Maryam lives with<span class="noprint"> · tap to see our answer</span></p><button class="btn" id="flipall">Show all answers</button></div>
-      <div class="flips" id="flips"><button class="flip first rise r1" aria-pressed="false"><span class="in3"><span class="f">School bans sweets<small>tap</small></span><span class="bk"><i>Dear Doha →</i> 100% fruit: lunchbox approved</span></span></button>
-<button class="flip rise r2" aria-pressed="false"><span class="in3"><span class="f">Can't spot sugar on labels<small>tap</small></span><span class="bk"><i>Dear Doha →</i> One ingredient: fruit. 0 g added sugar</span></span></button>
-<button class="flip rise r3" aria-pressed="false"><span class="in3"><span class="f">Omar gets bored of plain fruit<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Colourful, playful flavours, with local limited editions</span></span></button>
-<button class="flip rise r4" aria-pressed="false"><span class="in3"><span class="f">Garangao and Eid treats are all sugar<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Ramadan and Eid editions she's happy to give</span></span></button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap"><p class="cap">Pains → pain relievers<span class="noprint"> · tap a pain</span></p><button class="btn" id="flipall">Show all answers</button></div>
+      <div class="flips" id="flips"><button class="flip first rise r1" aria-pressed="false"><span class="in3"><span class="f">School bans sweets<small>tap</small></span><span class="bk"><i>Dear Doha →</i> 100% fruit: the school allows it</span></span></button>
+<button class="flip rise r2" aria-pressed="false"><span class="in3"><span class="f">Can't spot sugar on labels<small>tap</small></span><span class="bk"><i>Dear Doha →</i> One ingredient on the label: fruit</span></span></button>
+<button class="flip rise r3" aria-pressed="false"><span class="in3"><span class="f">Omar gets bored of plain fruit<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Unique fun flavours and playful illustrations</span></span></button>
+<button class="flip rise r4" aria-pressed="false"><span class="in3"><span class="f">Garangao and Eid treats are all sugar<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Special editions made only of fruit</span></span></button>
 <button class="flip rise r5" aria-pressed="false"><span class="in3"><span class="f">Wants to say yes, not always no<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Fun for him, a clean label for her</span></span></button></div>
     </div>
     <div>
@@ -651,7 +746,7 @@ button{font:inherit;color:inherit}
       </div>
     </div>
   </div>
-  <p class="src">Value Proposition Canvas from the target's jobs, pains and gains. Gummy list: typical ingredients of mainstream gummies; no brand shown. To test in the pilot: taste with children, school acceptance in practice.</p>
+  <p class="src">Value Proposition Canvas (Osterwalder): the customer profile is a team hypothesis to validate with mums. Compostable gift boxes: planned with The Curated Studio, material to confirm. Gummy list: typical ingredients of mainstream gummies; no brand shown. To test in the pilot: taste with children, school acceptance in practice.</p>
 </div></section>
 
 <!-- ================= 5 · BRAND ================= -->
@@ -755,7 +850,7 @@ button{font:inherit;color:inherit}
     <div class="gatebox rise r3">
       <p class="cap">The gate · try the pilot results</p>
       <div class="sl"><div class="top2"><span>Tropical Blast: buyers who reorder within 60 days</span><span class="ok" id="g1v"></span></div><input type="range" id="g1" min="0" max="50" value="30" aria-label="Tropical Blast reorder rate"><span style="opacity:.7;font-size:.85em">Pass mark 25%</span></div>
-      <div class="sl"><div class="top2"><span>Ramadan Edition: season stock sold before Garangao</span><span class="ok" id="g2v"></span></div><input type="range" id="g2" min="0" max="100" value="70" aria-label="Ramadan Edition sell-through"><span style="opacity:.7;font-size:.85em">Pass mark 60%</span></div>
+      <div class="sl"><div class="top2"><span>Ramadan Edition: season stock sold by Eid</span><span class="ok" id="g2v"></span></div><input type="range" id="g2" min="0" max="100" value="70" aria-label="Ramadan Edition sell-through"><span style="opacity:.7;font-size:.85em">Pass mark 60%</span></div>
       <div class="verdict" id="verdict"></div>
     </div>
   <div class="roadstrip rise r6" style="grid-column:1/-1;margin-top:clamp(16px,2cqw,30px)"><span class="cap">If the gate opens</span><span class="st">Date and Pomegranate, made at scale</span><span class="ar">→</span><span class="st">Stuffed Majdool dates for Ramadan and Eid gifting</span><span class="ar">→</span><span class="st">The GCC, starting with Saudi Arabia and the UAE</span><span style="opacity:.75">Each step only if demand proves it.</span></div>
@@ -769,7 +864,7 @@ button{font:inherit;color:inherit}
   <div class="top"><span class="lab">Appendix A1 · Evidence</span><span class="pg">A1 <img src="mark-spiral-black.png" alt=""></span></div>
   <h2 class="h" style="font-size:clamp(28px,3.4cqw,64px)">Every number, where it comes from, and how sure we are.</h2>
   <div class="chips" role="group" aria-label="Filter by grade"><button class="btn on" data-f="all">All</button><button class="btn" data-f="Fact">Fact</button><button class="btn" data-f="Proxy">Proxy</button><button class="btn" data-f="Estimate">Estimate</button><button class="btn" data-f="Assessment">Assessment</button></div>
-  <div class="etab" id="etab"><span class="hd">Figure</span><span class="hd">Value</span><span class="hd">Source and date</span><span class="hd">Grade</span><span data-g="Fact">Fruit snacks, Qatar</span><span data-g="Fact">QAR 193m (2026), 253m (2031)</span><span data-g="Fact">Passport, Fruit Snacks in Qatar, 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">Processed fruit snack brands</span><span data-g="Fact">0 tracked</span><span data-g="Fact">Passport, 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">School rule</span><span data-g="Fact">Sweets banned, real fruit allowed</span><span data-g="Fact">MoPH school food guidelines, from Oct 2016</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Proxy">Sugar confectionery, Qatar</span><span data-g="Proxy">QAR 174m; -2.1% real (2026)</span><span data-g="Proxy">Passport, 2026 (modelled)</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">Candy growth before / after 2016</span><span data-g="Proxy">12.5% / 4.3% a year</span><span data-g="Proxy">Passport, current prices, 2013 to 2026</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">Channels, Qatar</span><span data-g="Proxy">Hypermarkets 48%, supermarkets 25%</span><span data-g="Proxy">Passport, processed fruit and vegetables, 2025</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">GCC processed fruit</span><span data-g="Proxy">USD 758m; Saudi + UAE 79%</span><span data-g="Proxy">Statista Market Insights, 2026</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Estimate">Children aged 5 to 9</span><span data-g="Estimate">about 156k</span><span data-g="Estimate">Statista: 0 to 14 minus 0 to 4, halved</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Estimate">Dear Doha sales estimate, low / mid / high</span><span data-g="Estimate">QAR 1.9m / 6.3m / 15.8m a year</span><span data-g="Estimate">Built from buyers up, appendix A2; 1% to 3% of fruit snacks</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Estimate">Cost to make a pack</span><span data-g="Estimate">about QAR 2 to 3</span><span data-g="Estimate">Industry rule of thumb, to confirm with a co-packer</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Assessment">Competitor scores and prices</span><span data-g="Assessment">see Competition</span><span data-g="Assessment">Team shelf check, Doha, Oct 2026</span><span data-g="Assessment" class="g-Assessment">Assessment</span><span data-g="Assessment">Pilot targets</span><span data-g="Assessment">see Measure</span><span data-g="Assessment">Team targets, not results</span><span data-g="Assessment" class="g-Assessment">Assessment</span></div>
+  <div class="etab" id="etab"><span class="hd">Figure</span><span class="hd">Value</span><span class="hd">Source and date</span><span class="hd">Grade</span><span data-g="Fact">Sweet biscuits, snack bars and fruit snacks, Qatar</span><span data-g="Fact">QAR 463m (2026), 580m (2031)</span><span data-g="Fact">Passport, market sizes, 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">Fruit snacks, Qatar</span><span data-g="Fact">QAR 193m (2026), 253m (2031)</span><span data-g="Fact">Passport, Fruit Snacks in Qatar, 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">Fruit rolls tracked as their own market</span><span data-g="Fact">None found</span><span data-g="Fact">Passport (Qatar); Statista (Qatar, GCC, Europe), checked Dec 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">Processed fruit snack brands</span><span data-g="Fact">0 tracked</span><span data-g="Fact">Passport, 2026</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Fact">School rule</span><span data-g="Fact">Sweets banned, real fruit allowed</span><span data-g="Fact">MoPH school food guidelines, from Oct 2016</span><span data-g="Fact" class="g-Fact">Fact</span><span data-g="Proxy">Sugar confectionery, Qatar</span><span data-g="Proxy">QAR 174m; -2.1% real (2026)</span><span data-g="Proxy">Passport, 2026 (modelled)</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">Candy growth before / after 2016</span><span data-g="Proxy">12.5% / 4.3% a year</span><span data-g="Proxy">Passport, current prices, 2013 to 2026</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Proxy">GCC processed fruit</span><span data-g="Proxy">USD 758m; Saudi + UAE 79%</span><span data-g="Proxy">Statista Market Insights, 2026</span><span data-g="Proxy" class="g-Proxy">Proxy</span><span data-g="Estimate">Children aged 5 to 9</span><span data-g="Estimate">about 156k</span><span data-g="Estimate">Statista: 0 to 14 minus 0 to 4, halved</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Estimate">Dear Doha sales estimate, low / mid / high</span><span data-g="Estimate">QAR 1.9m / 6.3m / 15.8m a year</span><span data-g="Estimate">Built from buyers up, appendix A2; 1% to 3% of fruit snacks</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Estimate">Cost to make a pack</span><span data-g="Estimate">about QAR 2 to 3</span><span data-g="Estimate">Industry rule of thumb, to confirm with a co-packer</span><span data-g="Estimate" class="g-Estimate">Estimate</span><span data-g="Assessment">Competitor scores and prices</span><span data-g="Assessment">see Competition</span><span data-g="Assessment">Team shelf check, Doha, Oct 2026</span><span data-g="Assessment" class="g-Assessment">Assessment</span><span data-g="Assessment">Pilot targets</span><span data-g="Assessment">see Measure</span><span data-g="Assessment">Team targets, not results</span><span data-g="Assessment" class="g-Assessment">Assessment</span></div>
   <p class="legend">Fact = researched figure for Qatar. Proxy = wider category or modelled figure. Estimate = our calculation, with assumptions shown. Assessment = team judgement.</p>
 </div></section>
 
@@ -802,7 +897,7 @@ button{font:inherit;color:inherit}
       </div>
     </div>
   </div>
-  <p class="src">Children: Statista, Qatar population 0 to 14 (475.9k) minus 0 to 4 (163.4k), halved for ages 5 to 9 (estimate). Fruit snacks: Euromonitor Passport 2026. We are confident in the method and the child count; the three sliders are our assumptions, and the pilot's website data tests them.</p>
+  <p class="src">No database tracks fruit rolls on their own, so we size from buyers up. Children: Statista, Qatar population 0 to 14 (475.9k) minus 0 to 4 (163.4k), halved for ages 5 to 9 (estimate). Priced at QAR 8 a single pack; box buyers pay QAR 7 a pack, so each case is up to 12.5% lower if everyone bought boxes. Fruit snacks: Euromonitor Passport 2026. We are confident in the method and the child count; the three sliders are our assumptions, and the pilot's website data tests them.</p>
 </div></section>
 
 
@@ -869,7 +964,7 @@ button{font:inherit;color:inherit}
   /* competition */
   const B = [
     {id:'sun', n:'Sun-Maid', f:2, h:5, p:'QAR 3.5', pv:3.5, lp:'r', note:'Raisins in mini boxes. Honest, but plain for a child.'},
-    {id:'org', n:'Organix', f:3, h:5, p:'varies', pv:null, lp:'a', note:'Organic snacks for young children. Honest, moderately fun. Price per 20 g not shown: pack count varies.'},
+    {id:'org', n:'Organix', f:3, h:5, p:'QAR 16 to 21 a multipack', pv:null, lp:'a', note:'Organic snacks for young children. Honest, moderately fun. Sold as multipacks of mini boxes at QAR 16 to 21, so not shown per 20 g.'},
     {id:'bear', n:'BEAR Yoyos', f:3.5, h:5, p:'QAR 8.0', pv:8, lp:'b', note:'Our closest rival: the same fruit roll format and price, honest ingredients. Imported, with no local or seasonal story.'},
     {id:'loc', n:'Local dried fruit', f:2, h:3.5, p:'QAR 1.2 to 2.4', pv:1.8, lp:'r', range:true, sub:'varies by seller', note:'Unbranded, sold loose. Honesty varies from 2 to 5 depending on added sugar and preservatives, so it sits at the middle of that range.'},
     {id:'humm', n:'Humm gummies', f:4.5, h:2.5, p:'QAR 9.3 to 10', pv:9.6, lp:'l', note:'Fun and organic, but still a sweet with added sugar.'},
@@ -889,7 +984,7 @@ button{font:inherit;color:inherit}
     d.addEventListener('click', () => pick(b.id));
     map.appendChild(d);
   });
-  [...B].sort((a,b)=> (b.pv??-1)-(a.pv??-1)).filter(b=>b.pv!==null).forEach(b => {
+  [...B].sort((a,b)=> (b.pv??-1)-(a.pv??-1)).forEach(b => {
     const r = document.createElement('button');
     r.className = b.dd?'dd':''; r.dataset.id = b.id;
     r.innerHTML = `<span>${b.n}</span><span>${b.p}</span>`;
@@ -1013,7 +1108,7 @@ button{font:inherit;color:inherit}
      g:[['Goal','Awareness; prove demand before we make stock'],['Who','Sugar-careful mums of 5 to 9s'],['Where','Instagram and TikTok, sending to our website'],['Say','"The treat I can say yes to."'],['How','10 mums, personal discount codes, children tasting on camera'],['Proves','Demand: mums pre-order before we make stock']],
      why:'January is when schools return. Mums plan the lunchbox again, so the "lunchbox approved" message lands when they are choosing.'},
     {d:52, w:'Ramadan · Feb', label:'Garangao box', tag:['Ramadan Edition','var(--pink)','#fff'], t:'Garangao box',
-     g:[['Goal','First paid seasonal purchase'],['Who','Mums buying treats to give out on Garangao night'],['Where','Box designed with The Curated Studio, a local studio known for sustainable packaging; sold on our website'],['Say','"A Garangao box you are happy to give."'],['How','Limited illustrated box, packs of 10 and 20'],['Proves','Seasonal gifting: a limited pack sells out']],
+     g:[['Goal','First paid seasonal purchase'],['Who','Mums buying treats to give out on Garangao night'],['Where','Box designed with The Curated Studio, a local studio known for sustainable packaging; sold on our website'],['Say','"A Garangao box you are happy to give."'],['How','Limited illustrated box in compostable packaging, packs of 10 and 20'],['Proves','Seasonal gifting: a limited pack sells out']],
      why:'Garangao is the mid-Ramadan night when children go door to door for sweets. Today those bags are mostly sugar and colours.'},
     {d:68, w:'Eid · Mar', label:'Eid label kiosk', tag:['Tropical Blast + 1 new flavour','#000','var(--aqua)'], t:'Label challenge kiosk',
      g:[['What','Parents compare our label with a typical gummy\'s while their children taste'],['Goal','Trial and taste'],['Who','Families at a mall over Eid'],['Where','3-day kiosk, QR code to our website'],['Say','"Read both labels."'],['How','Free pack for a sign-up; children vote for the next flavour'],['Proves','Trial: families who taste go on to buy online']],
