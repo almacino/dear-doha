@@ -361,6 +361,7 @@ button{font:inherit;color:inherit}
   .printacts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
   .printacts .acard{animation:none;padding:14px}
   .printacts .acard .t{font-size:20px}
+  .printacts .tag{white-space:nowrap;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10px;padding:.3em .8em .2em;justify-self:start;align-self:start}
   .printacts .acard .g{grid-template-columns:3.8em 1fr;font-size:11.5px}
 }
 
@@ -499,7 +500,7 @@ button{font:inherit;color:inherit}
 .vpc{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:0;margin-top:clamp(14px,1.6cqw,28px);position:relative;z-index:2;font-size:clamp(10px,.78cqw,13px);line-height:1.3}
 .vpc .vh{grid-row:1;font-size:clamp(9px,.7cqw,12px);letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);padding:0 10px 6px}
 .vpc .vh.cust{grid-column:1/4}.vpc .vh.vmap{grid-column:4/7;margin-left:14px}
-.vpc .ch,.vpc span{padding:6px 10px;background:rgba(255,255,255,.6)}
+.vpc .ch,.vpc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;background:rgba(255,255,255,.6)}
 .vpc .ch{font-weight:500;font-size:clamp(11px,.85cqw,14px);padding-top:9px}
 .vpc .m{background:#fff}
 .vpc .m1{margin-left:14px}
@@ -605,7 +606,7 @@ button{font:inherit;color:inherit}
       </div>
     </div>
   </div>
-  <p class="verdict4 rise r3"><span class="cap">Verdict</span> Growing, big enough for a pilot, profitable if we sell direct first (cost about QAR 2 to 3 against QAR 8), and a niche we can win. <b>We enter with a pilot.</b></p>
+  <p class="verdict4 rise r3"><span class="cap">Verdict</span> Growing, big enough for a pilot, profitable if we sell direct first (a pack costs about QAR 2 to 3 to make and sells for QAR 8), and a niche we can win. <b>We enter with a pilot.</b></p>
   <p class="src">Sources: Euromonitor Passport, Qatar 2026: Sweet Biscuits, Snack Bars and Fruit Snacks (market sizes, QAR 463m in 2026, 580m in 2031) and its category report (fruit snacks value, forecast to 2031, brand shares). SAM and SOM are our estimates, appendix A2. No database tracks fruit rolls on their own (Passport; Statista, Qatar, GCC and Europe; checked Dec 2026).</p>
 </div></section>
 
@@ -704,36 +705,36 @@ button{font:inherit;color:inherit}
     <b class="ch m m1">Products</b>
     <b class="ch m">Pain relievers</b>
     <b class="ch m">Gain creators</b>
-    <span class="c">Pack a lunchbox the school accepts</span>
-    <span class="c">Sweets are banned at school, and sugar hides in long labels</span>
-    <span class="c">Saying yes without guilt, trusting the pack at a glance</span>
+    <span class="c">Pack an approved lunchbox</span>
+    <span class="c">Sweets banned at school</span>
+    <span class="c">Saying yes without guilt</span>
     <span class="m m1">Real fruit rolls</span>
-    <span class="m">100% fruit, one ingredient on the label: the school allows it</span>
-    <span class="m">A letter on the back saying plainly what is inside</span>
+    <span class="m">Only fruit: school-approved</span>
+    <span class="m">A letter saying what's inside</span>
     <span class="c">Give Omar a treat he enjoys</span>
-    <span class="c">Omar gets bored of plain fruit</span>
-    <span class="c">Omar eats it instead of bringing it home</span>
+    <span class="c">Bored of plain fruit</span>
+    <span class="c">He eats it, not returns it</span>
     <span class="m m1">Unique fun flavours</span>
-    <span class="m">Fun flavours and playful illustrations</span>
-    <span class="m">Children vote for the next flavour</span>
+    <span class="m">Fun flavours and illustrations</span>
+    <span class="m">Children vote for new flavours</span>
     <span class="c">Share treats at Garangao and Eid</span>
-    <span class="c">Celebration treats are mostly sugar</span>
-    <span class="c">A treat that belongs to Doha's moments</span>
-    <span class="m m1">Special editions for local celebrations</span>
+    <span class="c">Celebration treats full of sugar</span>
+    <span class="c">A treat for Doha's moments</span>
+    <span class="m m1">Special editions</span>
     <span class="m">Editions made only of fruit</span>
-    <span class="m">Garangao and Eid gift boxes in compostable packaging, designed with a local studio</span>
-    <span class="c">Keep treats ready for the week</span>
-    <span class="c">Buying a single pack every time</span>
-    <span class="c">The right size for every occasion</span>
-    <span class="m m1">A variety of pack sizes</span>
-    <span class="m">Single packs, boxes of 5, compostable gift boxes of 10 and 20</span>
-    <span class="m">The box of 5 costs QAR 7 a pack instead of QAR 8</span>
+    <span class="m">Compostable boxes by a local studio</span>
+    <span class="c">Keep treats for the week</span>
+    <span class="c">Buying one pack each time</span>
+    <span class="c">The right size each time</span>
+    <span class="m m1">A range of pack sizes</span>
+    <span class="m">Singles, boxes of 5, gift boxes</span>
+    <span class="m">Box of 5 saves QAR 1 a pack</span>
   </div>
   <div class="two" style="position:relative;z-index:2;margin-top:clamp(14px,1.4cqw,24px);align-content:start">
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap"><p class="cap">Pains → pain relievers<span class="noprint"> · tap a pain</span></p><button class="btn" id="flipall">Show all answers</button></div>
       <div class="flips" id="flips"><button class="flip first rise r1" aria-pressed="false"><span class="in3"><span class="f">School bans sweets<small>tap</small></span><span class="bk"><i>Dear Doha →</i> 100% fruit: the school allows it</span></span></button>
-<button class="flip rise r2" aria-pressed="false"><span class="in3"><span class="f">Can't spot sugar on labels<small>tap</small></span><span class="bk"><i>Dear Doha →</i> One ingredient on the label: fruit</span></span></button>
+<button class="flip rise r2" aria-pressed="false"><span class="in3"><span class="f">Can't spot sugar on labels<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Only fruit on the label</span></span></button>
 <button class="flip rise r3" aria-pressed="false"><span class="in3"><span class="f">Omar gets bored of plain fruit<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Unique fun flavours and playful illustrations</span></span></button>
 <button class="flip rise r4" aria-pressed="false"><span class="in3"><span class="f">Garangao and Eid treats are all sugar<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Special editions made only of fruit</span></span></button>
 <button class="flip rise r5" aria-pressed="false"><span class="in3"><span class="f">Wants to say yes, not always no<small>tap</small></span><span class="bk"><i>Dear Doha →</i> Fun for him, a clean label for her</span></span></button></div>
@@ -741,7 +742,7 @@ button{font:inherit;color:inherit}
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap"><p class="cap">Read both labels</p><button class="btn" id="relabel">Read again</button></div>
       <div class="labels">
-        <div class="lbx ours"><p class="cap">Dear Doha · ingredients</p><p class="ing" style="font-size:clamp(20px,1.8cqw,32px);font-weight:500">Fruit.</p><p class="count" style="margin-top:auto">1</p><p style="font-size:.85em">ingredient</p></div>
+        <div class="lbx ours"><p class="cap">Dear Doha Tropical Blast · ingredients</p><p class="ing" style="font-size:clamp(20px,1.8cqw,32px);font-weight:500">Mango, pineapple.</p><p class="count" style="margin-top:auto">2</p><p style="font-size:.85em">ingredients, both fruit</p></div>
         <div class="lbx theirs"><p class="cap">A typical gummy · ingredients</p><p class="ing" id="gum"></p><p class="count" id="gumc" style="margin-top:auto">0</p><p style="font-size:.85em">ingredients</p></div>
       </div>
     </div>
@@ -840,7 +841,7 @@ button{font:inherit;color:inherit}
     <div>
       <p class="cap" style="margin-bottom:10px">Pilot targets · team targets, not results</p>
       <div class="tg">
-        <div class="rise r1"><p class="cap">Ambassadors</p><div class="stat"><b data-count="300">300</b><span>pre-orders in 4 weeks</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="40" data-suf="%">40%</b><span>via ambassador codes</span></div></div>
+        <div class="rise r1"><p class="cap">Pre-orders</p><div class="stat"><b data-count="300">300</b><span>pre-orders in 4 weeks</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="40" data-suf="%">40%</b><span>via the 10 mums' codes</span></div></div>
         <div class="rise r2"><p class="cap">Garangao</p><div class="stat"><b data-count="80" data-suf="%">80%</b><span>of 500 boxes sold</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="50" data-suf="%">50%</b><span>new buyers</span></div></div>
         <div class="rise r3"><p class="cap">Label kiosk</p><div class="stat"><b data-count="50" data-suf="%">50%</b><span>of 1,000 tasters sign up</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="10" data-suf="%">10%</b><span>buy within 30 days</span></div></div>
         <div class="rise r4"><p class="cap">Workshops</p><div class="stat"><b data-count="90" data-suf="%">90%</b><span>of seats sold</span></div><div class="stat"><b style="font-size:clamp(20px,1.8cqw,32px)" data-count="25" data-suf="%">25%</b><span>reorder within 60 days</span></div></div>
@@ -880,7 +881,7 @@ button{font:inherit;color:inherit}
       <div class="eq">
         <div class="r fixed"><span class="op"></span><span>Children aged 5 to 9 in Qatar<small>Statista, estimate</small></span><span class="v">156k</span></div>
         <div class="r"><span class="op">×</span><label for="sa">Families who can afford it<small>assumption</small></label><span class="v" id="va"></span><input type="range" id="sa" min="20" max="90" step="5"></div>
-        <div class="r"><span class="op">×</span><label for="sb">Buy regularly<small>assumption</small></label><span class="v" id="vb"></span><input type="range" id="sb" min="1" max="25" step="1"></div>
+        <div class="r"><span class="op">×</span><label for="sb">Buy regularly<small>assumption</small></label><span class="v" id="vb"></span><input type="range" id="sb" min="0" max="25" step="1"></div>
         <div class="r"><span class="op">×</span><label for="sc">Single 20 g packs a month<small>assumption</small></label><span class="v" id="vc"></span><input type="range" id="sc" min="1" max="20" step="1"></div>
         <div class="r fixed"><span class="op">×</span><span>Price a pack × 12 months<small>our price</small></span><span class="v">QAR 8</span></div>
       </div>
@@ -1080,7 +1081,7 @@ button{font:inherit;color:inherit}
     flipsEls.forEach((f,i) => setTimeout(()=>{ f.classList.toggle('open', open); f.setAttribute('aria-pressed', open); }, reduce?0:i*120));
     e.currentTarget.textContent = open ? 'Hide answers' : 'Show all answers';
   });
-  const GUM = ['Glucose syrup','sugar','gelatine','dextrose','citric acid','flavourings','colours','glazing agent'];
+  const GUM = ['Glucose syrup','sugar','gelatine','dextrose','modified starch','citric acid','malic acid','sodium citrate','flavourings','colours','glazing agents (beeswax, carnauba wax)'];
   const gum = $('#gum'), gumc = $('#gumc');
   gum.innerHTML = GUM.map(g=>`<span>${g}, </span>`).join('').replace(/, <\/span>$/,'</span>');
   let gumT = [];
@@ -1141,7 +1142,7 @@ button{font:inherit;color:inherit}
   const pa = document.createElement('div'); pa.className = 'printacts';
   pa.innerHTML = STOPS.map(st => `<div class="acard${st.gate?' dark':''}">${st.tag?`<span class="tag" style="background:${st.tag[1]};color:${st.tag[2]}">${st.tag[0]}</span>`:''}<p class="t">${st.t}</p><div class="g">${st.g.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div></div>`).join('');
   act.after(pa);
-  addEventListener('beforeprint', () => { secs.forEach(x=>x.classList.add('in')); $$('#gum span').forEach(x=>x.classList.add('on')); gumc.textContent='8+'; zoom(1); $$('#road > div').forEach(d=>d.classList.add('lit')); $$('[data-count]').forEach(el=>el.textContent=(el.dataset.pre||'')+el.dataset.count+(el.dataset.suf||'')); });
+  addEventListener('beforeprint', () => { secs.forEach(x=>x.classList.add('in')); $$('#gum span').forEach(x=>x.classList.add('on')); gumc.textContent='11+'; zoom(1); $$('#road > div').forEach(d=>d.classList.add('lit')); $$('[data-count]').forEach(el=>el.textContent=(el.dataset.pre||'')+el.dataset.count+(el.dataset.suf||'')); });
 
 
   /* measure: try the gate */
